@@ -7,7 +7,6 @@ import {
   ArticleCard,
   CTA,
 } from "./components";
-import { MotherScene } from "./Illustrations";
 import { articles } from "./data";
 
 export default function Home() {
@@ -27,7 +26,11 @@ export default function Home() {
               dan bayi, langsung
               <br />
               di <em>rumah Anda.</em>
-              <svg className="title-swish" viewBox="0 0 280 12" aria-hidden="true">
+              <svg
+                className="title-swish"
+                viewBox="0 0 280 12"
+                aria-hidden="true"
+              >
                 <path
                   d="M3 8C80 0 183 0 276 6"
                   fill="none"
@@ -38,8 +41,8 @@ export default function Home() {
               </svg>
             </h1>
             <p className="hero-description entrance">
-              Tenaga kesehatan dan terapis Joya datang ke rumah untuk merawat ibu dan si kecil
-              dengan hangat dan aman.
+              Tenaga kesehatan dan terapis Joya datang ke rumah untuk merawat
+              ibu dan si kecil dengan hangat dan aman.
             </p>
             <div className="hero-actions entrance">
               <Button href="#/pesan">
@@ -50,7 +53,11 @@ export default function Home() {
               </Button>
             </div>
             <div className="hero-checks entrance">
-              {["Datang ke rumah", "Jadwal fleksibel", "Konfirmasi via WhatsApp"].map((t) => (
+              {[
+                "Datang ke rumah",
+                "Jadwal fleksibel",
+                "Konfirmasi via WhatsApp",
+              ].map((t) => (
                 <span key={t}>
                   <Icon name="check" size={15} />
                   {t}
@@ -65,7 +72,9 @@ export default function Home() {
               <br />
               <em>banyak ketenangan.</em>
             </div>
-            <MotherScene className="hero-illustration" />
+            <div className="hero-image-frame">
+              <img src="images/banner.jpg" alt="" />
+            </div>
             <span className="hero-orbit orbit-one" aria-hidden="true" />
             <span className="hero-orbit orbit-two" aria-hidden="true" />
             <div className="care-note">
@@ -88,13 +97,12 @@ export default function Home() {
             href="#layanan-home"
             onClick={(e) => {
               e.preventDefault();
-              document
-                .getElementById("layanan-home")
-                ?.scrollIntoView({
-                  behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                    ? "instant"
-                    : "smooth",
-                });
+              document.getElementById("layanan-home")?.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                  .matches
+                  ? "instant"
+                  : "smooth",
+              });
             }}
           >
             Kenali Joya lebih dekat <Icon name="down" size={16} />
@@ -119,7 +127,10 @@ export default function Home() {
                 icon: "person",
                 intro: "Ibu juga butuh dirawat.",
                 desc: "Temani masa pemulihan dengan perawatan yang membuat ibu merasa lebih nyaman.",
-                list: ["Pijat & perawatan pasca melahirkan", "Pendampingan menyusui"],
+                list: [
+                  "Pijat & perawatan pasca melahirkan",
+                  "Pendampingan menyusui",
+                ],
               },
               {
                 name: "Perawatan Bayi",
@@ -127,7 +138,10 @@ export default function Home() {
                 icon: "baby",
                 intro: "Sentuhan lembut untuk si kecil.",
                 desc: "Perhatian istimewa untuk menemani hari-hari pertama dan tumbuh kembangnya.",
-                list: ["Pijat bayi & baby spa", "Perawatan tali pusat & mandi bayi"],
+                list: [
+                  "Pijat bayi & baby spa",
+                  "Perawatan tali pusat & mandi bayi",
+                ],
               },
             ].map((s, i) => (
               <a
@@ -265,9 +279,6 @@ export default function Home() {
             <a className="text-link" href="#/paket">
               Lihat semua paket <Icon name="arrow" size={18} />
             </a>
-            <p className="mockup-note">
-              Harga contoh untuk keperluan mockup. Detail dikonfirmasi sebelum kunjungan.
-            </p>
           </div>
         </div>
       </section>

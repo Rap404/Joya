@@ -32,8 +32,14 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
       <section className="section">
         <div className="container">
           <div className="filter-bar">
-            <Segmented options={["Semua", "Ibu", "Bayi"]} value={filter} onChange={setFilter} />
-            <span className="small-text">Perawatan hangat, sesuai kebutuhan Anda</span>
+            <Segmented
+              options={["Semua", "Ibu", "Bayi"]}
+              value={filter}
+              onChange={setFilter}
+            />
+            <span className="small-text">
+              Perawatan hangat, sesuai kebutuhan Anda
+            </span>
           </div>
           <div className="service-grid" key={filter}>
             {services
@@ -44,7 +50,9 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
                   style={{ animationDelay: `${i * 50}ms` }}
                   key={s.id}
                 >
-                  <div className={`service-art service-art-${s.category.toLowerCase()}`}>
+                  <div
+                    className={`service-art service-art-${s.category.toLowerCase()}`}
+                  >
                     <MotherScene variant={s.category === "Ibu" ? 0 : 2} />
                   </div>
                   <div className="service-card-body">
@@ -65,14 +73,16 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
                 </article>
               ))}
           </div>
-          <p className="mockup-note">Seluruh harga merupakan contoh untuk keperluan mockup.</p>
           <div className="help-card">
             <span className="round-icon">
               <Icon name="message" size={30} />
             </span>
             <div>
               <h3>Bingung memilih layanan?</h3>
-              <p>Ceritakan kebutuhan Anda. Kami bantu temukan perawatan yang sesuai.</p>
+              <p>
+                Ceritakan kebutuhan Anda. Kami bantu temukan perawatan yang
+                sesuai.
+              </p>
             </div>
             <Button href={whatsapp()}>
               Tanya Joya <Icon name="arrow" size={18} />
@@ -104,8 +114,8 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
               : "Keluarga yang membutuhkan pendampingan perawatan sehari-hari untuk si kecil di rumah."}
           </p>
           <p className="notice">
-            Kondisi dan kebutuhan akan didiskusikan sebelum kunjungan. Layanan ini tidak
-            menggantikan pemeriksaan dokter.
+            Kondisi dan kebutuhan akan didiskusikan sebelum kunjungan. Layanan
+            ini tidak menggantikan pemeriksaan dokter.
           </p>
           <div className="price">
             {money(detail.price)}
@@ -122,7 +132,8 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
 
 export function PackagesPage() {
   const [category, setCategory] = useState("Perawatan Ibu");
-  const multiplier = category === "Perawatan Bayi" ? 0.8 : category === "Ibu & Bayi" ? 1.4 : 1;
+  const multiplier =
+    category === "Perawatan Bayi" ? 0.8 : category === "Ibu & Bayi" ? 1.4 : 1;
   const rows = [
     "Kunjungan ke rumah",
     "Pilihan layanan",
@@ -154,9 +165,12 @@ export function PackagesPage() {
             />
           </div>
           <PackageCards multiplier={multiplier} category={category} />
-          <p className="mockup-note">Harga di atas adalah contoh untuk keperluan mockup.</p>
           <div className="comparison section">
-            <SectionHeading eyebrow="LEBIH MUDAH MEMILIH" title="Bandingkan paket" center />
+            <SectionHeading
+              eyebrow="LEBIH MUDAH MEMILIH"
+              title="Bandingkan paket"
+              center
+            />
             <div className="comparison-table">
               <table>
                 <thead>
@@ -173,7 +187,11 @@ export function PackagesPage() {
                       <th>{r}</th>
                       {values[i].map((v, k) => (
                         <td key={k}>
-                          {v === "check" || v === "minus" ? <Icon name={v} size={19} /> : v}
+                          {v === "check" || v === "minus" ? (
+                            <Icon name={v} size={19} />
+                          ) : (
+                            v
+                          )}
                         </td>
                       ))}
                     </tr>
@@ -183,7 +201,10 @@ export function PackagesPage() {
             </div>
             <div className="comparison-mobile">
               <Accordion
-                items={packages.map((p) => ({ question: p.name, answer: p.features.join(" · ") }))}
+                items={packages.map((p) => ({
+                  question: p.name,
+                  answer: p.features.join(" · "),
+                }))}
               />
             </div>
           </div>
@@ -215,13 +236,14 @@ export function AboutPage() {
             <span className="eyebrow">KENAL LEBIH DEKAT</span>
             <h1>Kami hadir untuk menemani ibu dan si kecil.</h1>
             <p>
-              Menjadi orang tua adalah perjalanan penuh cinta, sekaligus hal-hal baru. Kami percaya,
-              ibu tidak perlu menjalaninya sendirian.
+              Menjadi orang tua adalah perjalanan penuh cinta, sekaligus hal-hal
+              baru. Kami percaya, ibu tidak perlu menjalaninya sendirian.
             </p>
             <p>
-              Joya lahir dari keinginan sederhana: membawa perhatian dan perawatan hangat ke tempat
-              paling nyaman, rumah Anda. Kami ingin memberi ruang bagi ibu untuk beristirahat,
-              belajar, dan menikmati momen bersama si kecil.
+              Joya lahir dari keinginan sederhana: membawa perhatian dan
+              perawatan hangat ke tempat paling nyaman, rumah Anda. Kami ingin
+              memberi ruang bagi ibu untuk beristirahat, belajar, dan menikmati
+              momen bersama si kecil.
             </p>
             <span className="handwritten">Dengan hati, dari rumah.</span>
           </div>
@@ -274,10 +296,23 @@ export function AboutPage() {
           />
           <div className="team-grid">
             {names.map((name, i) => (
-              <article className="team-card card reveal" tabIndex={0} key={name}>
+              <article
+                className="team-card card reveal"
+                tabIndex={0}
+                key={name}
+              >
                 <div className={`team-avatar avatar-${i}`}>
-                  <svg viewBox="0 0 200 180" role="img" aria-label={`Avatar ilustrasi ${name}`}>
-                    <circle cx="100" cy="88" r="66" fill={i % 2 ? "#EAE8D3" : "#F6DDCD"} />
+                  <svg
+                    viewBox="0 0 200 180"
+                    role="img"
+                    aria-label={`Avatar ilustrasi ${name}`}
+                  >
+                    <circle
+                      cx="100"
+                      cy="88"
+                      r="66"
+                      fill={i % 2 ? "#EAE8D3" : "#F6DDCD"}
+                    />
                     <path d="M53 89c0-59 92-64 92 0v41H53V89Z" fill="#1F3B2A" />
                     <path
                       d="M47 180v-27c0-45 106-45 106 0v27"
@@ -298,16 +333,20 @@ export function AboutPage() {
                     />
                   </svg>
                   <div className="team-bio">
-                    “Senang bisa mendampingi keluarga menemukan ritme dan kenyamanannya sendiri.”
+                    “Senang bisa mendampingi keluarga menemukan ritme dan
+                    kenyamanannya sendiri.”
                   </div>
                 </div>
                 <div className="team-info">
                   <h3>{name}</h3>
                   <p>
                     {
-                      ["Bidan", "Terapis pijat bayi", "Konselor laktasi", "Terapis perawatan ibu"][
-                        i
-                      ]
+                      [
+                        "Bidan",
+                        "Terapis pijat bayi",
+                        "Konselor laktasi",
+                        "Terapis perawatan ibu",
+                      ][i]
                     }
                   </p>
                   <span className="chip">Sertifikasi (placeholder)</span>
@@ -315,9 +354,6 @@ export function AboutPage() {
               </article>
             ))}
           </div>
-          <p className="mockup-note">
-            Profil, nama, dan sertifikasi merupakan placeholder, bukan identitas tenaga aktual.
-          </p>
         </div>
       </section>
       <Testimonials />
@@ -348,7 +384,11 @@ export function AboutPage() {
       </section>
       <CTA />
       {gallery !== null && (
-        <Modal className="lightbox" label={`Galeri ilustrasi ${gallery + 1}`} close={close}>
+        <Modal
+          className="lightbox"
+          label={`Galeri ilustrasi ${gallery + 1}`}
+          close={close}
+        >
           <ArticleArt variant={gallery} />
           <div className="lightbox-controls">
             <button
@@ -421,7 +461,10 @@ export function ArticlesPage() {
             </label>
           </div>
           {featured && (
-            <a href={`#/artikel/${articles[0].slug}`} className="featured-article card">
+            <a
+              href={`#/artikel/${articles[0].slug}`}
+              className="featured-article card"
+            >
               <div className="featured-art">
                 <ArticleArt variant={0} />
               </div>
@@ -498,12 +541,16 @@ export function ArticleDetail({ slug }: { slug: string }) {
           100,
           Math.max(
             0,
-            ((window.scrollY - body.offsetTop + 150) / Math.max(1, body.offsetHeight - 300)) * 100,
+            ((window.scrollY - body.offsetTop + 150) /
+              Math.max(1, body.offsetHeight - 300)) *
+              100,
           ),
         ),
       );
       const headings = Array.from(body.querySelectorAll("h2[id]"));
-      const current = headings.filter((h) => h.getBoundingClientRect().top < 180).pop();
+      const current = headings
+        .filter((h) => h.getBoundingClientRect().top < 180)
+        .pop();
       if (current) setSection(current.id);
     };
     window.addEventListener("scroll", scroll, { passive: true });
@@ -526,20 +573,22 @@ export function ArticleDetail({ slug }: { slug: string }) {
           "Hadir dengan penuh perhatian",
         ]
       : article.category === "Kehamilan"
-        ? ["Beri ruang untuk bersiap", "Mulai dengan langkah sederhana", "Bangun lingkar dukungan"]
+        ? [
+            "Beri ruang untuk bersiap",
+            "Mulai dengan langkah sederhana",
+            "Bangun lingkar dukungan",
+          ]
         : [
             "Ibu juga perlu diperhatikan",
             "Mulai dengan langkah sederhana",
             "Tidak perlu menjalaninya sendiri",
           ];
   const jump = (id: string) =>
-    document
-      .getElementById(id)
-      ?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-      });
+    document.getElementById(id)?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   return (
     <>
       <div className="reading-progress" style={{ width: `${progress}%` }} />
@@ -557,7 +606,8 @@ export function ArticleDetail({ slug }: { slug: string }) {
           <p>{article.excerpt}</p>
           <div className="article-meta">
             <Icon name="clock" size={16} />
-            {article.time} baca<span>·</span>20 Mei 2026<span>·</span>Tim Editorial Joya
+            {article.time} baca<span>·</span>20 Mei 2026<span>·</span>Tim
+            Editorial Joya
           </div>
         </div>
       </section>
@@ -567,31 +617,38 @@ export function ArticleDetail({ slug }: { slug: string }) {
       <div className="container article-layout">
         <article className="article-body">
           <p className="article-lead">
-            {article.excerpt} Setiap keluarga memiliki perjalanan yang berbeda. Tidak ada satu cara
-            yang harus sama untuk semua orang. Artikel ini mengajak Anda menemukan langkah kecil
-            yang terasa tepat untuk keluarga.
+            {article.excerpt} Setiap keluarga memiliki perjalanan yang berbeda.
+            Tidak ada satu cara yang harus sama untuk semua orang. Artikel ini
+            mengajak Anda menemukan langkah kecil yang terasa tepat untuk
+            keluarga.
           </p>
           <h2 id="mengenal">{titles[0]}</h2>
           <p>
-            Perubahan rutinitas bisa membawa banyak perasaan sekaligus: bahagia, lelah, penasaran,
-            bahkan kewalahan. Semua itu bisa dibicarakan. Ambil waktu untuk mengenali kebutuhan Anda
-            dan si kecil, tanpa membandingkannya dengan keluarga lain.
+            Perubahan rutinitas bisa membawa banyak perasaan sekaligus: bahagia,
+            lelah, penasaran, bahkan kewalahan. Semua itu bisa dibicarakan.
+            Ambil waktu untuk mengenali kebutuhan Anda dan si kecil, tanpa
+            membandingkannya dengan keluarga lain.
           </p>
           <p>
-            Rumah tidak perlu selalu rapi, dan setiap hari tidak perlu berjalan sempurna. Yang
-            penting adalah tersedianya ruang untuk beristirahat, saling mendengarkan, dan meminta
-            bantuan ketika dibutuhkan.
+            Rumah tidak perlu selalu rapi, dan setiap hari tidak perlu berjalan
+            sempurna. Yang penting adalah tersedianya ruang untuk beristirahat,
+            saling mendengarkan, dan meminta bantuan ketika dibutuhkan.
           </p>
-          <blockquote>“Merawat keluarga dimulai dari memberi ruang untuk dirawat juga.”</blockquote>
+          <blockquote>
+            “Merawat keluarga dimulai dari memberi ruang untuk dirawat juga.”
+          </blockquote>
           <h2 id="langkah">{titles[1]}</h2>
           <p>
-            Rutinitas yang sederhana sering kali lebih mudah dijalani. Pilih satu hal kecil terlebih
-            dahulu, lalu sesuaikan dengan kenyamanan keluarga Anda.
+            Rutinitas yang sederhana sering kali lebih mudah dijalani. Pilih
+            satu hal kecil terlebih dahulu, lalu sesuaikan dengan kenyamanan
+            keluarga Anda.
           </p>
           <h3>Hal-hal yang bisa dicoba di rumah</h3>
           <ul>
             <li>Siapkan sudut rumah yang bersih, tenang, dan nyaman.</li>
-            <li>Bagikan tugas sehari-hari dengan pasangan atau anggota keluarga.</li>
+            <li>
+              Bagikan tugas sehari-hari dengan pasangan atau anggota keluarga.
+            </li>
             <li>Luangkan jeda untuk makan, minum, dan beristirahat.</li>
             <li>Catat pertanyaan untuk dibicarakan dengan tenaga kesehatan.</li>
           </ul>
@@ -600,31 +657,36 @@ export function ArticleDetail({ slug }: { slug: string }) {
             <div>
               <h3>Tips Joya</h3>
               <p>
-                Mulai dari yang memungkinkan hari ini. Bantuan kecil, seperti menyiapkan makanan
-                atau menemani si kecil sejenak, bisa terasa sangat berarti.
+                Mulai dari yang memungkinkan hari ini. Bantuan kecil, seperti
+                menyiapkan makanan atau menemani si kecil sejenak, bisa terasa
+                sangat berarti.
               </p>
             </div>
           </div>
           <h2 id="dukungan">{titles[2]}</h2>
           <p>
-            Komunikasikan apa yang Anda butuhkan dengan orang-orang terdekat. Terkadang dukungan
-            yang paling membantu bukan nasihat panjang, melainkan seseorang yang hadir dan mau
-            mendengarkan.
+            Komunikasikan apa yang Anda butuhkan dengan orang-orang terdekat.
+            Terkadang dukungan yang paling membantu bukan nasihat panjang,
+            melainkan seseorang yang hadir dan mau mendengarkan.
           </p>
           <p>
-            Jika Anda membutuhkan pendampingan perawatan ibu atau bayi, bicarakan kebutuhan dan
-            kondisi Anda terlebih dahulu. Pilih layanan yang sesuai, dan tetap ikuti arahan tenaga
-            kesehatan yang merawat Anda.
+            Jika Anda membutuhkan pendampingan perawatan ibu atau bayi,
+            bicarakan kebutuhan dan kondisi Anda terlebih dahulu. Pilih layanan
+            yang sesuai, dan tetap ikuti arahan tenaga kesehatan yang merawat
+            Anda.
           </p>
           <p className="notice">
-            Artikel ini adalah konten edukasi umum untuk mockup, bukan nasihat medis. Untuk keluhan
-            atau kondisi khusus, konsultasikan dengan dokter atau tenaga kesehatan Anda.
+            Artikel ini adalah konten edukasi umum untuk tubes, bukan nasihat
+            medis. Untuk keluhan atau kondisi khusus, konsultasikan dengan
+            dokter atau tenaga kesehatan Anda.
           </p>
           <div className="article-share">
             <strong>Bagikan ke sesama ibu</strong>
             <a
               className="icon-button"
-              href={whatsapp(`Bacaan dari Joya: ${article.title} ${window.location.href}`)}
+              href={whatsapp(
+                `Bacaan dari Joya: ${article.title} ${window.location.href}`,
+              )}
               target="_blank"
               rel="noreferrer"
               aria-label="Bagikan melalui WhatsApp"
@@ -653,7 +715,10 @@ export function ArticleDetail({ slug }: { slug: string }) {
             </span>
             <div>
               <h3>Tim Editorial Joya</h3>
-              <p>Berbagi cerita dan bacaan hangat untuk menemani perjalanan keluarga Anda.</p>
+              <p>
+                Berbagi cerita dan bacaan hangat untuk menemani perjalanan
+                keluarga Anda.
+              </p>
             </div>
           </div>
           <div className="article-book">
@@ -667,7 +732,11 @@ export function ArticleDetail({ slug }: { slug: string }) {
         <aside className="article-toc">
           <span className="eyebrow">DALAM ARTIKEL INI</span>
           {["mengenal", "langkah", "dukungan"].map((id, i) => (
-            <button key={id} className={section === id ? "active" : ""} onClick={() => jump(id)}>
+            <button
+              key={id}
+              className={section === id ? "active" : ""}
+              onClick={() => jump(id)}
+            >
               {titles[i]}
             </button>
           ))}
@@ -683,7 +752,11 @@ export function ArticleDetail({ slug }: { slug: string }) {
       </div>
       <section className="section">
         <div className="container">
-          <SectionHeading title="Bacaan hangat lainnya" link="Semua artikel" href="#/artikel" />
+          <SectionHeading
+            title="Bacaan hangat lainnya"
+            link="Semua artikel"
+            href="#/artikel"
+          />
           <div className="article-grid">
             {articles
               .filter((a) => a.slug !== slug)
@@ -748,7 +821,10 @@ export function FAQPage() {
               <Icon name="message" size={30} />
             </span>
             <h2>Tidak menemukan jawabannya?</h2>
-            <p>Tak apa. Ceritakan pertanyaan Anda, tim Joya siap membantu dengan senang hati.</p>
+            <p>
+              Tak apa. Ceritakan pertanyaan Anda, tim Joya siap membantu dengan
+              senang hati.
+            </p>
             <Button href={whatsapp()}>
               Chat dengan Joya <Icon name="arrow" size={18} />
             </Button>
@@ -785,17 +861,27 @@ export function DesignSystemPage() {
             </div>
           ))}
         </div>
-        <SectionHeading eyebrow="02 / TIPOGRAFI" title="Kata-kata yang terasa hangat" />
+        <SectionHeading
+          eyebrow="02 / TIPOGRAFI"
+          title="Kata-kata yang terasa hangat"
+        />
         <div className="card type-sample">
           <h1>Fraunces SemiBold</h1>
           <h2>Perhatian kecil, sepenuh hati.</h2>
           <h3>Nunito Sans Bold · Judul pendukung</h3>
           <p>
-            Nunito Sans Regular · Perawatan hangat untuk ibu dan si kecil, langsung di rumah Anda.
+            Nunito Sans Regular · Perawatan hangat untuk ibu dan si kecil,
+            langsung di rumah Anda.
           </p>
-          <small>8px spacing · 16px radius · 1120px container · 44px minimum touch target</small>
+          <small>
+            8px spacing · 16px radius · 1120px container · 44px minimum touch
+            target
+          </small>
         </div>
-        <SectionHeading eyebrow="03 / KOMPONEN" title="Konsisten dan penuh perhatian" />
+        <SectionHeading
+          eyebrow="03 / KOMPONEN"
+          title="Konsisten dan penuh perhatian"
+        />
         <div className="card component-sample">
           <Button>
             Pesan Sekarang <Icon name="arrow" size={18} />

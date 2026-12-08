@@ -103,7 +103,9 @@ export function Icon({
         <path d="m16 16 5 5" />
       </>
     ),
-    star: <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />,
+    star: (
+      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+    ),
     book: (
       <>
         <path d="M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1Zm0 0v15" />
@@ -171,12 +173,19 @@ export function Button({
       className={classes}
       href={href}
       onClick={onClick}
-      {...(href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...(href.startsWith("https:")
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
     >
       {children}
     </a>
   ) : (
-    <button className={classes} onClick={onClick} type={type} disabled={disabled}>
+    <button
+      className={classes}
+      onClick={onClick}
+      type={type}
+      disabled={disabled}
+    >
       {children}
     </button>
   );
@@ -202,21 +211,34 @@ export function Navbar({ path }: { path: string }) {
   return (
     <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
       <div className="container nav-inner">
-        <a href="#/" className="logo-link" aria-label="Joya, ke beranda">
-          <Logo />
+        <a href="/" className="logo-link" aria-label="Joya, ke beranda">
+          <span
+            className={"brand brand-light"}
+            aria-label="Joya — Baby & Mom Homecare"
+          >
+            <span className="brand-mark" aria-hidden="true">
+              <img src="images/logo.png" alt="" className="brand-logo-img" />
+            </span>
+            <span className="brand-type">
+              Joya<span>BABY & MOM HOMECARE</span>
+            </span>
+          </span>
         </a>
-        <nav className={open ? "nav-links open" : "nav-links"} aria-label="Navigasi utama">
+        <nav
+          className={open ? "nav-links open" : "nav-links"}
+          aria-label="Navigasi utama"
+        >
           {nav.map(([label, route]) => (
             <a
               key={route}
-              href={`#${route}`}
+              href={route}
               className={path.startsWith(route) ? "active" : ""}
               aria-current={path.startsWith(route) ? "page" : undefined}
             >
               {label}
             </a>
           ))}
-          <Button href="#/pesan" className="nav-book">
+          <Button href="/pesan" className="nav-book">
             Pesan Sekarang <Icon name="arrow" size={18} />
           </Button>
         </nav>
@@ -238,9 +260,23 @@ export function Footer() {
     <footer>
       <div className="container">
         <div className="footer-main">
-          <div className="footer-brand">
+          <div className="footer-brandd:\Kuliah upi\irs s3\akre\lamdik\2024\Daftar_Hadir_Rapat_19_Maret_2024.docx">
             <a href="#/" aria-label="Ke beranda">
-              <Logo light />
+              <span
+                className={"brand brand-light"}
+                aria-label="Joya — Baby & Mom Homecare"
+              >
+                <span className="brand-mark" aria-hidden="true">
+                  <img
+                    src="images/logo.jpeg"
+                    alt=""
+                    className="brand-logo-img"
+                  />
+                </span>
+                <span className="brand-type">
+                  Joya<span>BABY & MOM HOMECARE</span>
+                </span>
+              </span>
             </a>
             <p>
               Merawat dengan hati,
@@ -399,6 +435,7 @@ export function PageHeader({
     </section>
   );
 }
+
 export function CTA() {
   return (
     <section className="cta-section">
@@ -502,7 +539,11 @@ export function PackageCards({
     </div>
   );
 }
-export function ArticleCard({ article }: { article: (typeof articles)[number] }) {
+export function ArticleCard({
+  article,
+}: {
+  article: (typeof articles)[number];
+}) {
   return (
     <a href={`#/artikel/${article.slug}`} className="article-card reveal">
       <div className="article-image">
@@ -528,7 +569,8 @@ export function Testimonials() {
   const [paused, setPaused] = useState(false);
   const touchStart = useRef(0);
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
     const timer = setInterval(() => setActive((v) => (v + 1) % 3), 6000);
     return () => clearInterval(timer);
   }, [paused]);
@@ -554,7 +596,8 @@ export function Testimonials() {
           }}
           onTouchEnd={(e) => {
             const delta = touchStart.current - e.changedTouches[0].clientX;
-            if (Math.abs(delta) > 40) setActive((v) => (v + (delta > 0 ? 1 : 2)) % 3);
+            if (Math.abs(delta) > 40)
+              setActive((v) => (v + (delta > 0 ? 1 : 2)) % 3);
           }}
         >
           {testimonials.map((item, index) => (
@@ -581,7 +624,10 @@ export function Testimonials() {
           ))}
         </div>
         <div className="carousel-controls">
-          <button onClick={() => setActive((v) => (v + 2) % 3)} aria-label="Testimoni sebelumnya">
+          <button
+            onClick={() => setActive((v) => (v + 2) % 3)}
+            aria-label="Testimoni sebelumnya"
+          >
             <Icon name="arrow" className="rotate-arrow" size={20} />
           </button>
           <div className="carousel-dots">
@@ -595,11 +641,13 @@ export function Testimonials() {
               />
             ))}
           </div>
-          <button onClick={() => setActive((v) => (v + 1) % 3)} aria-label="Testimoni berikutnya">
+          <button
+            onClick={() => setActive((v) => (v + 1) % 3)}
+            aria-label="Testimoni berikutnya"
+          >
             <Icon name="arrow" size={20} />
           </button>
         </div>
-        <p className="mockup-note">Cerita dan nama merupakan ilustrasi untuk keperluan mockup.</p>
       </div>
     </section>
   );
@@ -616,7 +664,10 @@ export function Accordion({
   return (
     <div className="accordion">
       {items.map((item, i) => (
-        <div className={`accordion-item ${open === i ? "is-open" : ""}`} key={item.question}>
+        <div
+          className={`accordion-item ${open === i ? "is-open" : ""}`}
+          key={item.question}
+        >
           <h3>
             <button
               onClick={() => setOpen(open === i ? -1 : i)}
@@ -627,7 +678,11 @@ export function Accordion({
               <Icon name="down" size={20} />
             </button>
           </h3>
-          <div id={`answer-${i}`} className="accordion-answer" inert={open !== i}>
+          <div
+            id={`answer-${i}`}
+            className="accordion-answer"
+            inert={open !== i}
+          >
             <div>
               <p>{item.answer}</p>
             </div>
@@ -666,7 +721,8 @@ export function Modal({
           last = nodes[nodes.length - 1];
         if (
           e.shiftKey &&
-          (document.activeElement === first || document.activeElement === ref.current)
+          (document.activeElement === first ||
+            document.activeElement === ref.current)
         ) {
           e.preventDefault();
           last.focus();
@@ -698,7 +754,11 @@ export function Modal({
         aria-modal="true"
         aria-label={label}
       >
-        <button className="modal-close icon-button" aria-label="Tutup" onClick={close}>
+        <button
+          className="modal-close icon-button"
+          aria-label="Tutup"
+          onClick={close}
+        >
           <Icon name="close" />
         </button>
         {children}

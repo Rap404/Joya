@@ -34,7 +34,8 @@ export default function Booking({ params }: { params: URLSearchParams }) {
   const selectedService = services.find((s) => s.id === form.service);
   const selectedPackage = packages[Number(form.package)];
   const category = params.get("kategori") || "Perawatan Ibu";
-  const multiplier = category === "Perawatan Bayi" ? 0.8 : category === "Ibu & Bayi" ? 1.4 : 1;
+  const multiplier =
+    category === "Perawatan Bayi" ? 0.8 : category === "Ibu & Bayi" ? 1.4 : 1;
   const price =
     form.package !== ""
       ? Math.round((selectedPackage?.price || 0) * multiplier)
@@ -44,7 +45,9 @@ export default function Booking({ params }: { params: URLSearchParams }) {
     ["Layanan", selectedService?.name || "Belum dipilih", "service"],
     [
       "Paket",
-      form.package !== "" ? `${selectedPackage?.name} · ${category}` : "Tanpa paket",
+      form.package !== ""
+        ? `${selectedPackage?.name} · ${category}`
+        : "Tanpa paket",
       "package",
     ],
     [
@@ -74,7 +77,8 @@ export default function Booking({ params }: { params: URLSearchParams }) {
     e.preventDefault();
     const next: Record<string, string> = {};
     if (!form.service) next.service = "Pilih layanan yang Anda butuhkan.";
-    if (!form.date || form.date < today) next.date = "Pilih tanggal mulai hari ini.";
+    if (!form.date || form.date < today)
+      next.date = "Pilih tanggal mulai hari ini.";
     if (!form.time) next.time = "Pilih waktu kunjungan.";
     if (form.address.trim().length < 10)
       next.address = "Tuliskan alamat lengkap, minimal 10 karakter.";
@@ -82,7 +86,8 @@ export default function Booking({ params }: { params: URLSearchParams }) {
     if (form.name.trim().length < 2) next.name = "Isi nama lengkap Anda.";
     if (!/^[0-9]{9,13}$/.test(form.phone.replace(/[\s-]/g, "")))
       next.phone = "Isi 9–13 digit nomor WhatsApp yang valid.";
-    if (!form.consent) next.consent = "Persetujuan Anda diperlukan untuk dihubungi.";
+    if (!form.consent)
+      next.consent = "Persetujuan Anda diperlukan untuk dihubungi.";
     setErrors(next);
     if (Object.keys(next).length) {
       requestAnimationFrame(() =>
@@ -95,7 +100,10 @@ export default function Booking({ params }: { params: URLSearchParams }) {
       setState("success");
       setTimeout(() => {
         successRef.current?.focus();
-        successRef.current?.scrollIntoView({ behavior: "instant", block: "center" });
+        successRef.current?.scrollIntoView({
+          behavior: "instant",
+          block: "center",
+        });
       }, 30);
     }, 1000);
   }
@@ -126,9 +134,6 @@ export default function Booking({ params }: { params: URLSearchParams }) {
         <span>Estimasi biaya</span>
         <strong>{price ? money(price) : "—"}</strong>
       </div>
-      <p className="mockup-note">
-        Harga contoh. Biaya final dan ketersediaan dikonfirmasi oleh tim sebelum kunjungan.
-      </p>
     </div>
   );
   return (
@@ -149,19 +154,20 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                     <path d="m25 40 10 10 22-24" />
                   </svg>
                 </div>
-                <span className="eyebrow">SATU LANGKAH MENUJU LEBIH TENANG</span>
+                <span className="eyebrow">
+                  SATU LANGKAH MENUJU LEBIH TENANG
+                </span>
                 <h2>Terima kasih!</h2>
                 <p>Kami akan menghubungi Anda lewat WhatsApp.</p>
                 <p className="small-text">
-                  Buka WhatsApp dan kirim pesan yang sudah kami siapkan untuk melanjutkan pemesanan.
-                  Pesanan belum dikirim dari situs ini.
+                  Buka WhatsApp dan kirim pesan yang sudah kami siapkan untuk
+                  melanjutkan pemesanan. Pesanan belum dikirim dari situs ini.
                 </p>
                 <h3>Ringkasan kunjungan Anda</h3>
                 {orderSummary}
                 <Button href={whatsapp(message)}>
                   Buka WhatsApp <Icon name="message" size={20} />
                 </Button>
-                <p className="mockup-note">Prototipe menggunakan nomor WhatsApp contoh.</p>
                 <button className="text-link" onClick={() => setState("idle")}>
                   Ubah pesanan <Icon name="arrow" size={17} />
                 </button>
@@ -184,7 +190,9 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                   </legend>
                   <div className="form-grid">
                     <label
-                      className={errors.service ? "field-error full-field" : "full-field"}
+                      className={
+                        errors.service ? "field-error full-field" : "full-field"
+                      }
                       htmlFor="field-service"
                     >
                       Layanan *
@@ -225,7 +233,9 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                   </legend>
                   <div className="form-grid">
                     <label
-                      className={errors.date ? "field-error full-field" : "full-field"}
+                      className={
+                        errors.date ? "field-error full-field" : "full-field"
+                      }
                       htmlFor="field-date"
                     >
                       Tanggal kunjungan *
@@ -238,11 +248,17 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                       />
                       {error("date")}
                     </label>
-                    <div className={`full-field time-field ${errors.time ? "field-error" : ""}`}>
+                    <div
+                      className={`full-field time-field ${errors.time ? "field-error" : ""}`}
+                    >
                       <span className="field-label" id="time-label">
                         Waktu kunjungan *
                       </span>
-                      <div className="time-chips" role="group" aria-labelledby="time-label">
+                      <div
+                        className="time-chips"
+                        role="group"
+                        aria-labelledby="time-label"
+                      >
                         {["Pagi", "Siang", "Sore"].map((t, i) => (
                           <button
                             id={i === 0 ? "field-time" : undefined}
@@ -255,7 +271,13 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                             <Icon name="clock" size={17} />
                             <span>
                               {t}
-                              <small>{["08.00–11.00", "11.00–14.00", "14.00–18.00"][i]}</small>
+                              <small>
+                                {
+                                  ["08.00–11.00", "11.00–14.00", "14.00–18.00"][
+                                    i
+                                  ]
+                                }
+                              </small>
                             </span>
                           </button>
                         ))}
@@ -263,7 +285,9 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                       {error("time")}
                     </div>
                     <label
-                      className={errors.address ? "field-error full-field" : "full-field"}
+                      className={
+                        errors.address ? "field-error full-field" : "full-field"
+                      }
                       htmlFor="field-address"
                     >
                       Alamat lengkap *
@@ -277,7 +301,9 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                       {error("address")}
                     </label>
                     <label
-                      className={errors.city ? "field-error full-field" : "full-field"}
+                      className={
+                        errors.city ? "field-error full-field" : "full-field"
+                      }
                       htmlFor="field-city"
                     >
                       Kecamatan dan kota *
@@ -298,7 +324,9 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                   </legend>
                   <div className="form-grid">
                     <label
-                      className={errors.name ? "field-error full-field" : "full-field"}
+                      className={
+                        errors.name ? "field-error full-field" : "full-field"
+                      }
                       htmlFor="field-name"
                     >
                       Nama lengkap *
@@ -312,7 +340,9 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                       {error("name")}
                     </label>
                     <label
-                      className={errors.phone ? "field-error full-field" : "full-field"}
+                      className={
+                        errors.phone ? "field-error full-field" : "full-field"
+                      }
                       htmlFor="field-phone"
                     >
                       Nomor WhatsApp *
@@ -341,21 +371,30 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                     </label>
                   </div>
                 </fieldset>
-                <label className={`consent ${errors.consent ? "field-error" : ""}`}>
+                <label
+                  className={`consent ${errors.consent ? "field-error" : ""}`}
+                >
                   <input
                     {...attrs("consent")}
                     type="checkbox"
                     checked={form.consent}
                     onChange={(e) => update("consent", e.target.checked)}
                   />
-                  <span>Saya setuju dihubungi lewat WhatsApp untuk konfirmasi pesanan. *</span>
+                  <span>
+                    Saya setuju dihubungi lewat WhatsApp untuk konfirmasi
+                    pesanan. *
+                  </span>
                 </label>
                 {error("consent")}
                 <div className="mobile-summary">
                   <h3>Ringkasan pesanan</h3>
                   {orderSummary}
                 </div>
-                <Button type="submit" disabled={state === "loading"} className="submit-btn">
+                <Button
+                  type="submit"
+                  disabled={state === "loading"}
+                  className="submit-btn"
+                >
                   {state === "loading" ? (
                     <>
                       <span className="spinner" />
@@ -401,7 +440,7 @@ export default function Booking({ params }: { params: URLSearchParams }) {
               </a>
               <a href="https://instagram.com" target="_blank" rel="noreferrer">
                 <Icon name="instagram" size={20} />
-                @joya.homecare (contoh)
+                @joyababyandmomcare
               </a>
               <Button secondary href={whatsapp()}>
                 Chat dengan Joya
@@ -410,7 +449,10 @@ export default function Booking({ params }: { params: URLSearchParams }) {
             </div>
             <div className="card area-card">
               <h3>Area layanan</h3>
-              <div className="map-placeholder" aria-label="Placeholder peta area layanan">
+              <div
+                className="map-placeholder"
+                aria-label="Placeholder peta area layanan"
+              >
                 <div className="map-road road-1" />
                 <div className="map-road road-2" />
                 <div className="map-road road-3" />
@@ -418,13 +460,15 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                 <span className="map-pin">
                   <Icon name="location" size={32} />
                 </span>
-                <span className="map-label">JABODETABEK</span>
+                <span className="map-label">JAWA TIMUR</span>
               </div>
               <p>
                 <Icon name="location" size={18} />
-                Jakarta · Tangerang Selatan · Depok
+                Banyuwangi · Jember · Situbondo
               </p>
-              <small>Area layanan contoh. Tanyakan ketersediaan untuk alamat Anda.</small>
+              <small>
+                Area layanan contoh. Tanyakan ketersediaan untuk alamat Anda.
+              </small>
             </div>
           </aside>
         </div>

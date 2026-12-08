@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Nunito+Sans:wght@400;500;600;650;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -8,7 +8,7 @@
   --color-paper: #fbfaf3;
   --color-peach: #f6ddcd;
   --font-sans: "Nunito Sans", sans-serif;
-  --font-display: "Fraunces", serif;
+  --font-display: "Poppins", sans-serif;
 }
 @layer base {
   :root {
@@ -331,12 +331,31 @@ main:focus {
   width: 37px;
   height: 46px;
 }
+.brand-mark {
+  width: 40px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: translateY(1.5px) scale(1.58);
+  transform-origin: 50% 47%;
+  display: block;
+}
 .brand-type {
-  font-family: "Fraunces", serif;
+  font-family: "Nunito Sans", sans-serif;
   font-size: 43px;
   letter-spacing: -2px;
   line-height: 0.85;
-  font-weight: 600;
+  font-weight: bold;
   padding-bottom: 3px;
 }
 .brand-type > span {
@@ -405,6 +424,39 @@ main:focus {
   position: relative;
   padding-top: 58px;
   overflow: hidden;
+}
+.hero-image-frame {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 4 / 4.3;
+  margin-left: auto;
+  overflow: hidden;
+  /* Sudut melengkung penuh 24px, atau gunakan bentuk kubah organik di bawah: */
+  border-radius: 180px 180px 24px 24px;
+  border: 6px solid var(--paper);
+  box-shadow: 0 20px 40px rgb(31 59 42 / 10%);
+  animation: illustration-in 0.9s var(--ease) both;
+}
+
+.hero-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.hero-visual {
+  align-self: auto;
+  height: auto;
+  width: 100%;
+  max-width: 400px;
+  margin: 16px auto 0;
+  padding-bottom: 28px;
+}
+.hero-image-frame {
+  max-width: 100%;
+  aspect-ratio: 4 / 3.8;
+  border-radius: 120px;
 }
 .hero-grid {
   display: grid;
@@ -1234,7 +1286,7 @@ main:focus {
 
 /* Shared secondary pages */
 .page-header {
-  background: rgb(246 221 205 / 40%);
+  background: #fbfaf3;
   padding: 40px 0 56px;
   overflow: hidden;
 }
@@ -3074,6 +3126,11 @@ footer :focus-visible,
   .brand > svg {
     width: 31px;
     height: 40px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 42px;
+    border-radius: 8px;
   }
   .brand-type {
     font-size: 36px;
