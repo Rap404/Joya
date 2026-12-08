@@ -1,7 +1,6 @@
 type SceneProps = { variant?: number; className?: string };
 
 export function Logo({ light = false }: { light?: boolean }) {
-  const ink = light ? "#EAE8D3" : "#1F3B2A";
   return (
     <span
       className={`brand ${light ? "brand-light" : ""}`}

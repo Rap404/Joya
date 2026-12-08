@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Logo, ArticleArt } from "./Illustrations";
+import { ArticleArt } from "./Illustrations";
 import { articles, packages, money, testimonials, whatsapp } from "./data";
 
 export function Icon({

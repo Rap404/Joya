@@ -1,12 +1,5 @@
-
 import { useEffect } from "react";
-import {
-  Routes,
-  Route,
-  useLocation,
-  Navigate,
-  useParams,
-} from "react-router-dom";
+import { Routes, Route, useLocation, useParams } from "react-router-dom";
 
 import Home from "./Home";
 import Booking from "./Booking";
@@ -52,7 +45,7 @@ function RevealObserver() {
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
 
     const observe = () => {
@@ -149,7 +142,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route
             path="/layanan"
-            element={<ServicesPage params={new URLSearchParams(location.search)} />}
+            element={
+              <ServicesPage params={new URLSearchParams(location.search)} />
+            }
           />
           <Route path="/paket" element={<PackagesPage />} />
           <Route
