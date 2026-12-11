@@ -18,7 +18,6 @@ export default function Home() {
             <div className="hero-kicker entrance">
               <span className="little-line" />
               <span>HOMECARE IBU DAN BAYI</span>
-              <Icon name="spark" size={16} />
             </div>
             <h1 className="entrance">
               Perawatan ibu
@@ -45,24 +44,12 @@ export default function Home() {
               ibu dan si kecil dengan hangat dan aman.
             </p>
             <div className="hero-actions entrance">
-              <Button href="#/pesan">
+              <Button href="/pesan">
                 Pesan Sekarang <Icon name="arrow" size={19} />
               </Button>
-              <Button href="#/layanan" secondary>
+              <Button href="/layanan" secondary>
                 Lihat Layanan
               </Button>
-            </div>
-            <div className="hero-checks entrance">
-              {[
-                "Datang ke rumah",
-                "Jadwal fleksibel",
-                "Konfirmasi via WhatsApp",
-              ].map((t) => (
-                <span key={t}>
-                  <Icon name="check" size={15} />
-                  {t}
-                </span>
-              ))}
             </div>
           </div>
           <div className="hero-visual">
@@ -77,18 +64,6 @@ export default function Home() {
             </div>
             <span className="hero-orbit orbit-one" aria-hidden="true" />
             <span className="hero-orbit orbit-two" aria-hidden="true" />
-            <div className="care-note">
-              <span className="care-note-icon">
-                <Icon name="heart" size={23} />
-              </span>
-              <div>
-                <strong>Dirawat dengan sepenuh hati</strong>
-                <span>Di tempat ternyaman: rumah.</span>
-              </div>
-              <span className="note-spark">
-                <Icon name="spark" size={22} />
-              </span>
-            </div>
           </div>
         </div>
         <div className="hero-bottom container">
@@ -117,7 +92,7 @@ export default function Home() {
             title="Untuk ibu, untuk si kecil."
             subtitle="Kebutuhan yang berbeda, perhatian hangat yang sama."
             link="Jelajahi layanan"
-            href="#/layanan"
+            href="/layanan"
           />
           <div className="service-summary-grid">
             {[
@@ -145,7 +120,7 @@ export default function Home() {
               },
             ].map((s, i) => (
               <a
-                href={`#/layanan?filter=${s.type}`}
+                href={`/layanan?filter=${s.type}`}
                 className={`summary-card reveal summary-${i}`}
                 key={s.name}
               >
@@ -276,7 +251,7 @@ export default function Home() {
           />
           <PackageCards />
           <div className="center-link">
-            <a className="text-link" href="#/paket">
+            <a className="text-link" href="/paket">
               Lihat semua paket <Icon name="arrow" size={18} />
             </a>
           </div>
@@ -290,7 +265,7 @@ export default function Home() {
             title="Tips untuk ibu dan bayi"
             subtitle="Bacaan ringan untuk menemani perjalanan menjadi orang tua."
             link="Semua artikel"
-            href="#/artikel"
+            href="/artikel"
           />
           <div className="article-grid">
             {articles.slice(0, 3).map((article) => (

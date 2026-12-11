@@ -445,7 +445,6 @@ export default function Booking({ params }: { params: URLSearchParams }) {
               <Button secondary href={whatsapp()}>
                 Chat dengan Joya
               </Button>
-              <small>Kontak contoh untuk mockup</small>
             </div>
             <div className="card area-card">
               <h3>Area layanan</h3>

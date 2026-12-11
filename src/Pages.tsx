@@ -13,27 +13,52 @@ import {
   Testimonials,
 } from "./components";
 import { ArticleArt, MotherScene } from "./Illustrations";
-import { articles, faqs, money, packages, services, whatsapp } from "./data";
+import {
+  articles,
+  faqs,
+  money,
+  packages,
+  services,
+  whatsapp,
+  services_categories,
+} from "./data";
 
 export function ServicesPage({ params }: { params: URLSearchParams }) {
   const [filter, setFilter] = useState(params.get("filter") || "Semua");
   const [detail, setDetail] = useState<(typeof services)[number] | null>(null);
   const close = useCallback(() => setDetail(null), []);
+
   useEffect(() => {
     setFilter(params.get("filter") || "Semua");
   }, [params]);
+
+  const getSuitableFor = (category: string) => {
+    switch (category) {
+      case "Ibu":
+        return "Ibu hamil (usia kandungan di atas 37 minggu untuk induksi alami) maupun ibu menyusui dan pasca melahirkan yang membutuhkan relaksasi serta pendampingan laktasi di rumah.";
+      case "Baby 0–12 Bulan":
+        return "Bayi usia 0 hingga 12 bulan untuk stimulasi tumbuh kembang, menjaga kualitas tidur, serta membantu meredakan kolik/kembung dan batuk pilek.";
+      case "Baby 1–2 Tahun":
+        return "Batita usia 1 hingga 2 tahun yang sedang aktif bergerak agar tetap bugar, nafsu makan terjaga, dan nyaman saat mengalami keluhan ringan.";
+      case "Kids 2–5 Tahun":
+        return "Anak usia 2 hingga 5 tahun yang membutuhkan pijat relaksasi, perawatan wajah alami yang menyenangkan, maupun terapi keluhan pencernaan dan pernapasan.";
+      default:
+        return "Ibu maupun si kecil yang membutuhkan perawatan pelengkap kebersihan harian (potong kuku, bersihkan telinga/hidung) atau terapi tambahan di rumah.";
+    }
+  };
+
   return (
     <>
       <PageHeader
         label="Layanan"
         title="Layanan Joya"
-        subtitle="Perawatan penuh perhatian untuk ibu dan bayi, langsung di rumah."
+        subtitle="Perawatan penuh perhatian untuk ibu, bayi, dan anak, langsung di rumah."
       />
       <section className="section">
         <div className="container">
           <div className="filter-bar">
             <Segmented
-              options={["Semua", "Ibu", "Bayi"]}
+              options={services_categories}
               value={filter}
               onChange={setFilter}
             />
@@ -44,34 +69,39 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
           <div className="service-grid" key={filter}>
             {services
               .filter((s) => filter === "Semua" || s.category === filter)
-              .map((s, i) => (
-                <article
-                  className="service-card card"
-                  style={{ animationDelay: `${i * 50}ms` }}
-                  key={s.id}
-                >
-                  <div
-                    className={`service-art service-art-${s.category.toLowerCase()}`}
+              .map((s, i) => {
+                const isMom = s.category === "Ibu";
+                return (
+                  <article
+                    className="service-card card"
+                    style={{ animationDelay: `${i * 50}ms` }}
+                    key={s.id}
                   >
-                    <MotherScene variant={s.category === "Ibu" ? 0 : 2} />
-                  </div>
-                  <div className="service-card-body">
-                    <span className="chip">{s.category}</span>
-                    <h3>{s.name}</h3>
-                    <p>{s.description}</p>
-                    <div className="service-price">
-                      <span>Mulai dari</span>
-                      <strong>{money(s.price)}</strong>
+                    <div
+                      className={`service-art service-art-${
+                        isMom ? "ibu" : "bayi"
+                      }`}
+                    >
+                      <MotherScene variant={isMom ? 0 : 2} />
                     </div>
-                    <Button href={`#/pesan?layanan=${s.id}`}>
-                      Pesan layanan ini <Icon name="arrow" size={17} />
-                    </Button>
-                    <Button secondary onClick={() => setDetail(s)}>
-                      Detail layanan
-                    </Button>
-                  </div>
-                </article>
-              ))}
+                    <div className="service-card-body">
+                      <span className="chip">{s.category}</span>
+                      <h3>{s.name}</h3>
+                      <p>{s.description}</p>
+                      <div className="service-price">
+                        <span>Mulai dari</span>
+                        <strong>{money(s.price)}</strong>
+                      </div>
+                      <Button href={`/pesan?layanan=${s.id}`}>
+                        Pesan layanan ini <Icon name="arrow" size={17} />
+                      </Button>
+                      <Button secondary onClick={() => setDetail(s)}>
+                        Detail layanan
+                      </Button>
+                    </div>
+                  </article>
+                );
+              })}
           </div>
           <div className="help-card">
             <span className="round-icon">
@@ -80,8 +110,8 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
             <div>
               <h3>Bingung memilih layanan?</h3>
               <p>
-                Ceritakan kebutuhan Anda. Kami bantu temukan perawatan yang
-                sesuai.
+                Ceritakan usia si kecil atau keluhan Anda. Kami bantu temukan
+                perawatan yang sesuai.
               </p>
             </div>
             <Button href={whatsapp()}>
@@ -90,6 +120,7 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
           </div>
         </div>
       </section>
+
       {detail && (
         <Modal className="side-modal" label={detail.name} close={close}>
           <div className="detail-art">
@@ -108,20 +139,17 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
             ))}
           </ul>
           <h3>Cocok untuk</h3>
-          <p>
-            {detail.category === "Ibu"
-              ? "Ibu yang ingin meluangkan waktu untuk merawat diri dan mendapatkan pendampingan setelah melahirkan."
-              : "Keluarga yang membutuhkan pendampingan perawatan sehari-hari untuk si kecil di rumah."}
-          </p>
+          <p>{getSuitableFor(detail.category)}</p>
           <p className="notice">
-            Kondisi dan kebutuhan akan didiskusikan sebelum kunjungan. Layanan
-            ini tidak menggantikan pemeriksaan dokter.
+            Jarak rumah lebih dari 3 km dikenakan biaya transport. Kondisi dan
+            kebutuhan akan didiskusikan sebelum kunjungan, serta layanan ini
+            tidak menggantikan pemeriksaan dokter.
           </p>
           <div className="price">
             {money(detail.price)}
-            <span> / kunjungan</span>
+            <span> / sesi</span>
           </div>
-          <Button href={`#/pesan?layanan=${detail.id}`} onClick={close}>
+          <Button href={`/pesan?layanan=${detail.id}`} onClick={close}>
             Pesan layanan ini <Icon name="arrow" size={18} />
           </Button>
         </Modal>
@@ -229,7 +257,7 @@ export function AboutPage() {
         <div className="container two-columns">
           <div>
             <div className="breadcrumb">
-              <a href="#/">Beranda</a>
+              <a href="/">Beranda</a>
               <Icon name="chevron" size={14} />
               Tentang Kami
             </div>
@@ -462,7 +490,7 @@ export function ArticlesPage() {
           </div>
           {featured && (
             <a
-              href={`#/artikel/${articles[0].slug}`}
+              href={`/artikel/${articles[0].slug}`}
               className="featured-article card"
             >
               <div className="featured-art">
@@ -561,7 +589,7 @@ export function ArticleDetail({ slug }: { slug: string }) {
       <>
         <PageHeader title="Artikel belum ditemukan" label="Artikel" />
         <div className="section container">
-          <Button href="#/artikel">Kembali ke Artikel</Button>
+          <Button href="/artikel">Kembali ke Artikel</Button>
         </div>
       </>
     );
@@ -595,9 +623,9 @@ export function ArticleDetail({ slug }: { slug: string }) {
       <section className="article-detail-header">
         <div className="container narrow">
           <div className="breadcrumb">
-            <a href="#/">Beranda</a>
+            <a href="/">Beranda</a>
             <Icon name="chevron" size={14} />
-            <a href="#/artikel">Artikel</a>
+            <a href="/artikel">Artikel</a>
             <Icon name="chevron" size={14} />
             <span>{article.category}</span>
           </div>
@@ -724,7 +752,7 @@ export function ArticleDetail({ slug }: { slug: string }) {
           <div className="article-book">
             <h3>Butuh teman merawat ibu dan si kecil?</h3>
             <p>Joya siap menemani, langsung di rumah Anda.</p>
-            <Button href="#/pesan">
+            <Button href="/pesan">
               Pesan layanan <Icon name="arrow" size={18} />
             </Button>
           </div>
@@ -744,7 +772,7 @@ export function ArticleDetail({ slug }: { slug: string }) {
             <Icon name="heart" size={26} />
             <h3>Kami siap menemani.</h3>
             <p>Perawatan hangat, tanpa keluar rumah.</p>
-            <a className="text-link" href="#/layanan">
+            <a className="text-link" href="/layanan">
               Lihat layanan <Icon name="arrow" size={18} />
             </a>
           </div>
@@ -755,7 +783,7 @@ export function ArticleDetail({ slug }: { slug: string }) {
           <SectionHeading
             title="Bacaan hangat lainnya"
             link="Semua artikel"
-            href="#/artikel"
+            href="/artikel"
           />
           <div className="article-grid">
             {articles

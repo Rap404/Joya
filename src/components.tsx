@@ -103,9 +103,9 @@ export function Icon({
         <path d="m16 16 5 5" />
       </>
     ),
-    star: (
-      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
-    ),
+    // star: (
+    //   <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+    // ),
     book: (
       <>
         <path d="M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1Zm0 0v15" />
@@ -261,7 +261,7 @@ export function Footer() {
       <div className="container">
         <div className="footer-main">
           <div className="footer-brandd:\Kuliah upi\irs s3\akre\lamdik\2024\Daftar_Hadir_Rapat_19_Maret_2024.docx">
-            <a href="#/" aria-label="Ke beranda">
+            <a href="/" aria-label="Ke beranda">
               <span
                 className={"brand brand-light"}
                 aria-label="Joya — Baby & Mom Homecare"
@@ -307,7 +307,7 @@ export function Footer() {
           </div>
           <div>
             <h3>Jelajahi Joya</h3>
-            <a href="#/">Beranda</a>
+            <a href="/">Beranda</a>
             {nav.slice(2).map(([label, route]) => (
               <a key={route} href={`#${route}`}>
                 {label}
@@ -316,10 +316,10 @@ export function Footer() {
           </div>
           <div>
             <h3>Perawatan kami</h3>
-            <a href="#/layanan?filter=Ibu">Perawatan Ibu</a>
-            <a href="#/layanan?filter=Bayi">Perawatan Bayi</a>
-            <a href="#/paket">Paket & Harga</a>
-            <a href="#/pesan">Pesan Kunjungan</a>
+            <a href="/layanan?filter=Ibu">Perawatan Ibu</a>
+            <a href="/layanan?filter=Bayi">Perawatan Bayi</a>
+            <a href="/paket">Paket & Harga</a>
+            <a href="/pesan">Pesan Kunjungan</a>
           </div>
           <div>
             <h3>Mari terhubung</h3>
@@ -338,7 +338,7 @@ export function Footer() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Joya Baby & Mom Homecare.</span>
           <span>Dibuat dengan perhatian, untuk keluarga Anda.</span>
-          <a href="#/sistem-desain">Sistem desain</a>
+          <a href="/sistem-desain">Sistem desain</a>
         </div>
       </div>
     </footer>
@@ -418,18 +418,39 @@ export function PageHeader({
   label: string;
 }) {
   return (
-    <section className="page-header">
-      <div className="container">
-        <div className="breadcrumb">
-          <a href="#/">Beranda</a>
+    <section className="bg-cream pt-[28px] pb-[40px] sm:pt-[40px] sm:pb-[56px] overflow-hidden">
+      <div className="relative w-full max-w-[1184px] mx-auto px-[20px] sm:px-[32px]">
+        <div className="flex items-center gap-[6px] sm:gap-[9px] text-[10px] sm:text-[12px] mb-[28px] sm:mb-[30px]">
+          <a href="/" className="hover:underline">
+            Beranda
+          </a>
           <Icon name="chevron" size={14} />
           <span>{label}</span>
         </div>
-        <span className="eyebrow">DARI HATI, UNTUK KELUARGA</span>
-        <h1>{title}</h1>
-        {subtitle && <p>{subtitle}</p>}
-        <span className="header-flower" aria-hidden="true">
-          <Icon name="spark" size={100} />
+
+        <span className="block text-[8px] sm:text-[10px] font-extrabold tracking-[1.5px] sm:tracking-[2px] mb-[16px]">
+          DARI HATI, UNTUK KELUARGA
+        </span>
+
+        <h1 className="max-w-[340px] md:max-w-[650px] lg:max-w-none text-[32px] sm:text-[48px] font-semibold leading-[1.2] tracking-[-1px] sm:tracking-[-1.5px] text-balance">
+          {title}
+        </h1>
+
+        {subtitle && (
+          <p className="mt-[16px] sm:mt-[20px] max-w-[340px] sm:max-w-[610px] text-[14px] sm:text-[16px] leading-[1.7]">
+            {subtitle}
+          </p>
+        )}
+
+        <span
+          className="absolute right-[5px] top-[25px] sm:right-[30px] md:right-[60px] sm:top-[60px] text-[#98a184] opacity-[0.14] sm:opacity-30 md:opacity-60 rotate-[15deg] pointer-events-none"
+          aria-hidden="true"
+        >
+          <Icon
+            name="spark"
+            size={100}
+            className="w-[80px] h-[80px] sm:w-[100px] sm:h-[100px]"
+          />
         </span>
       </div>
     </section>
@@ -449,7 +470,7 @@ export function CTA() {
             <br />
             Pesan kunjungan Joya, biar kami yang datang.
           </p>
-          <Button href="#/pesan" peach>
+          <Button href="/pesan" peach>
             Pesan Kunjungan Sekarang <Icon name="arrow" size={19} />
           </Button>
           <span className="cta-small">
@@ -507,7 +528,7 @@ export function PackageCards({
         >
           {index === 1 && (
             <span className="popular-badge">
-              <Icon name="spark" size={16} /> Paling dipilih
+              <Icon name="spark" size={16} /> Rekomendasi
             </span>
           )}
           <div className="package-icon">
@@ -530,7 +551,7 @@ export function PackageCards({
           </ul>
           <Button
             secondary={index !== 1}
-            href={`#/pesan?paket=${index}&kategori=${encodeURIComponent(category)}`}
+            href={`/pesan?paket=${index}&kategori=${encodeURIComponent(category)}`}
           >
             Pilih Paket <Icon name="arrow" size={18} />
           </Button>
@@ -545,7 +566,7 @@ export function ArticleCard({
   article: (typeof articles)[number];
 }) {
   return (
-    <a href={`#/artikel/${article.slug}`} className="article-card reveal">
+    <a href={`/artikel/${article.slug}`} className="article-card reveal">
       <div className="article-image">
         <ArticleArt variant={article.art} />
       </div>
@@ -605,12 +626,6 @@ export function Testimonials() {
               key={item.name}
               className={`testimonial-card ${active === index ? "current" : ""}`}
             >
-              <div className="quote-mark">“</div>
-              <div className="stars" aria-label="5 dari 5">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Icon name="star" size={15} key={i} />
-                ))}
-              </div>
               <blockquote>“{item.quote}”</blockquote>
               <div className="testimonial-person">
                 <span>{item.initial}</span>
