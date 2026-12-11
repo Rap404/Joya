@@ -9,7 +9,7 @@ import {
   AboutPage,
   ArticleDetail,
   ArticlesPage,
-  DesignSystemPage,
+  // DesignSystemPage,
   FAQPage,
   PackagesPage,
   ServicesPage,
