@@ -57,36 +57,11 @@ export function ArticleArt({ variant = 0, className = "" }: SceneProps) {
       className={`w-full h-[210px] max-[900px]:h-[180px] max-[640px]:h-[215px] overflow-hidden flex items-center justify-center ${bg} [&>svg]:h-full [&>svg]:w-full [&>svg]:object-contain [&>svg]:transition-transform [&>svg]:duration-400 [&>svg]:ease-soft group-hover:[&>svg]:scale-105 ${className}`}
     >
       {variant % 3 === 0 ? (
-        <svg
-          viewBox="0 0 360 220"
-          fill="none"
-          aria-label="Ilustrasi perlengkapan bayi"
-          role="img"
-        >
-          <circle cx="185" cy="113" r="83" fill="#EAE8D3" />
-          <path d="M115 72h85l15 90H104l11-90Z" fill="#FBFAF3" />
-          <path
-            d="M142 73V55c0-18 30-18 30 0v18"
-            stroke="#98A184"
-            strokeWidth="5"
-          />
-          <path
-            d="M148 105c-10-16-27-2-16 9l17 15 17-15c10-11-7-25-18-9Z"
-            fill="#F6DDCD"
-          />
-          <rect x="225" y="104" width="34" height="69" rx="10" fill="#98A184" />
-          <path
-            d="M233 104V88h18v16m-24 28h30"
-            stroke="#1F3B2A"
-            strokeWidth="3"
-          />
-          <path d="M97 174h174" stroke="#98A184" strokeWidth="2" />
-          <path d="M263 63v18m-9-9h18" stroke="#98A184" strokeWidth="2" />
-        </svg>
+        <img src="/images/momen2.jpg" alt="" />
       ) : variant % 3 === 1 ? (
-        <MotherScene />
+        <img src="/images/momen3.jpeg" alt="" />
       ) : (
-        <MotherScene variant={2} />
+        <img src="/images/momen4.jpg" alt="" />
       )}
     </div>
   );
