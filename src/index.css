@@ -1215,7 +1215,8 @@ main:focus {
 
 /* Shared secondary pages */
 .page-header {
-  background: #fbfaf3;
+  background: var(--green);
+  color: var(--paper);
   padding: 40px 0 56px;
   overflow: hidden;
 }

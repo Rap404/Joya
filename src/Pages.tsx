@@ -54,7 +54,7 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
         title="Layanan Joya"
         subtitle="Perawatan penuh perhatian untuk ibu, bayi, dan anak, langsung di rumah."
       />
-      <section className="section">
+      <section className="section" style={{ background: "var(--papper)" }}>
         <div className="container">
           <div className="filter-bar">
             <Segmented
@@ -170,11 +170,16 @@ export function PackagesPage() {
     "Pendampingan WhatsApp",
   ];
   const values = [
-    ["1 kali", "4 kali", "6 kali"],
-    ["1 layanan", "Sesuai kebutuhan", "Kombinasi ibu & bayi"],
-    ["60 menit", "60 menit", "90 menit"],
-    ["check", "check", "check"],
-    ["minus", "check", "check"],
+    ["1 kali", "4 kali", "6 kali", "10 kali"],
+    [
+      "1 layanan",
+      "Sesuai kebutuhan",
+      "Kombinasi ibu & bayi",
+      "Kombinasi ibu & bayi",
+    ],
+    ["30 menit", "60 menit", "90 menit", "120 menit"],
+    ["check", "check", "check", "check"],
+    ["minus", "check", "check", "check"],
   ];
   return (
     <>

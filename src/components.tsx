@@ -418,40 +418,17 @@ export function PageHeader({
   label: string;
 }) {
   return (
-    <section className="bg-cream pt-[28px] pb-[40px] sm:pt-[40px] sm:pb-[56px] overflow-hidden">
-      <div className="relative w-full max-w-[1184px] mx-auto px-[20px] sm:px-[32px]">
-        <div className="flex items-center gap-[6px] sm:gap-[9px] text-[10px] sm:text-[12px] mb-[28px] sm:mb-[30px]">
-          <a href="/" className="hover:underline">
-            Beranda
-          </a>
+    <section className="page-header">
+      <div className="container">
+        <div className="breadcrumb">
+          <a href="#/">Beranda</a>
           <Icon name="chevron" size={14} />
           <span>{label}</span>
         </div>
 
-        <span className="block text-[8px] sm:text-[10px] font-extrabold tracking-[1.5px] sm:tracking-[2px] mb-[16px]">
-          DARI HATI, UNTUK KELUARGA
-        </span>
-
-        <h1 className="max-w-[340px] md:max-w-[650px] lg:max-w-none text-[32px] sm:text-[48px] font-semibold leading-[1.2] tracking-[-1px] sm:tracking-[-1.5px] text-balance">
-          {title}
-        </h1>
-
-        {subtitle && (
-          <p className="mt-[16px] sm:mt-[20px] max-w-[340px] sm:max-w-[610px] text-[14px] sm:text-[16px] leading-[1.7]">
-            {subtitle}
-          </p>
-        )}
-
-        <span
-          className="absolute right-[5px] top-[25px] sm:right-[30px] md:right-[60px] sm:top-[60px] text-[#98a184] opacity-[0.14] sm:opacity-30 md:opacity-60 rotate-[15deg] pointer-events-none"
-          aria-hidden="true"
-        >
-          <Icon
-            name="spark"
-            size={100}
-            className="w-[80px] h-[80px] sm:w-[100px] sm:h-[100px]"
-          />
-        </span>
+        <span className="eyebrow">DARI HATI, UNTUK KELUARGA</span>
+        <h1>{title}</h1>
+        {subtitle && <p>{subtitle}</p>}
       </div>
     </section>
   );
