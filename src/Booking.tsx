@@ -109,7 +109,10 @@ export default function Booking({ params }: { params: URLSearchParams }) {
   }
   const error = (key: string) =>
     errors[key] && (
-      <span id={`error-${key}`} className="error-message">
+      <span
+        id={`error-${key}`}
+        className="text-green text-[12px] flex gap-[6px] items-start mt-2 font-semibold"
+      >
         <Icon name="alert" size={15} />
         {errors[key]}
       </span>
@@ -119,85 +122,137 @@ export default function Booking({ params }: { params: URLSearchParams }) {
     "aria-invalid": !!errors[key],
     "aria-describedby": errors[key] ? `error-${key}` : undefined,
   });
-  const orderSummary = (
-    <div className="order-rows">
+  const errInput = (key: string) =>
+    errors[key] ? "bg-peach border-2 border-green animate-shake" : "";
+  const renderOrderSummary = (
+    containerClass = "",
+    totalStrongClass = "text-[25px] max-[900px]:text-[20px]",
+  ) => (
+    <div className={containerClass}>
       {summary.map(([label, value, key]) => (
         <div
           key={key + (flash === key ? value || "" : "")}
-          className={flash === key ? "row-flash" : ""}
+          className={`flex items-start gap-4 justify-between py-[14px] border-b border-border text-[12px] rounded ${
+            flash === key ? "animate-row-flash" : ""
+          }`}
         >
-          <span>{label}</span>
-          <strong>{value}</strong>
+          <span className="shrink-0">{label}</span>
+          <strong className="font-bold max-w-[68%] text-right">{value}</strong>
         </div>
       ))}
-      <div className="order-total">
-        <span>Estimasi biaya</span>
-        <strong>{price ? money(price) : "—"}</strong>
+      <div className="flex items-center gap-4 justify-between py-[14px] mt-2 border-b-0 text-[13px] rounded">
+        <span className="shrink-0">Estimasi biaya</span>
+        <strong
+          className={`font-display font-semibold max-w-[68%] text-right ${totalStrongClass}`}
+        >
+          {price ? money(price) : "—"}
+        </strong>
       </div>
     </div>
   );
   return (
-    <>
+    <div className="bg-paper min-h-screen">
       <PageHeader
         title="Pesan Kunjungan"
         label="Pesan & Kontak"
         subtitle="Isi formulir singkat ini, tim Joya akan menghubungi Anda lewat WhatsApp."
       />
-      <section className="section booking-section">
-        <div className="container booking-layout">
+      <section className="py-24 max-[640px]:py-16">
+        <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4 grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] max-[900px]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] max-[640px]:grid-cols-1 gap-8 max-[900px]:gap-6 items-start">
           <div>
             {state === "success" ? (
-              <div className="card success-card" ref={successRef} tabIndex={-1}>
-                <div className="success-check">
-                  <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                    <circle cx="40" cy="40" r="35" />
-                    <path d="m25 40 10 10 22-24" />
+              <div
+                className="border border-border rounded-2xl bg-paper p-8 max-[640px]:py-8 max-[640px]:px-6 text-center animate-[page-fade_0.4s] focus:outline-none"
+                ref={successRef}
+                tabIndex={-1}
+              >
+                <div className="w-[88px] mt-2 mx-auto mb-6">
+                  <svg
+                    viewBox="0 0 80 80"
+                    fill="none"
+                    aria-hidden="true"
+                    className="w-full stroke-green stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
+                  >
+                    <circle
+                      cx="40"
+                      cy="40"
+                      r="35"
+                      className="[stroke-dasharray:220] [stroke-dashoffset:220] animate-draw-circle motion-reduce:[stroke-dashoffset:0]"
+                    />
+                    <path
+                      d="m25 40 10 10 22-24"
+                      className="[stroke-dasharray:60] [stroke-dashoffset:60] animate-draw-check motion-reduce:[stroke-dashoffset:0]"
+                    />
                   </svg>
                 </div>
-                <span className="eyebrow">
+                <span className="block text-[9px] font-extrabold tracking-[2px] mb-4">
                   SATU LANGKAH MENUJU LEBIH TENANG
                 </span>
-                <h2>Terima kasih!</h2>
-                <p>Kami akan menghubungi Anda lewat WhatsApp.</p>
-                <p className="small-text">
+                <h2 className="max-[640px]:text-[36px]">Terima kasih!</h2>
+                <p className="mt-4">
+                  Kami akan menghubungi Anda lewat WhatsApp.
+                </p>
+                <p className="mt-4 mx-auto mb-8 max-w-[430px] text-[13px]">
                   Buka WhatsApp dan kirim pesan yang sudah kami siapkan untuk
                   melanjutkan pemesanan. Pesanan belum dikirim dari situs ini.
                 </p>
-                <h3>Ringkasan kunjungan Anda</h3>
-                {orderSummary}
+                <h3 className="text-[20px] mb-3">Ringkasan kunjungan Anda</h3>
+                {renderOrderSummary(
+                  "text-left bg-cream rounded-2xl py-4 px-6 max-[640px]:py-3 max-[640px]:px-4 mb-6",
+                )}
                 <Button href={whatsapp(message)}>
                   Buka WhatsApp <Icon name="message" size={20} />
                 </Button>
-                <button className="text-link" onClick={() => setState("idle")}>
-                  Ubah pesanan <Icon name="arrow" size={17} />
+                <button
+                  className="group inline-flex gap-[10px] items-center font-bold text-[13px] min-h-11 mt-3 mx-auto"
+                  onClick={() => setState("idle")}
+                >
+                  Ubah pesanan{" "}
+                  <Icon
+                    name="arrow"
+                    size={17}
+                    className="transition-transform duration-[250ms] ease-soft group-hover:translate-x-[5px]"
+                  />
                 </button>
               </div>
             ) : (
-              <form className="card booking-form" noValidate onSubmit={submit}>
-                <div className="form-intro">
-                  <span className="round-icon">
+              <form
+                className="border border-border rounded-2xl bg-paper p-8 max-[1100px]:p-[26px] max-[900px]:py-6 max-[900px]:px-5 max-[640px]:py-[26px] max-[640px]:px-5"
+                noValidate
+                onSubmit={submit}
+              >
+                <div className="flex gap-4 items-center mb-4">
+                  <span className="w-[52px] h-[52px] max-[900px]:w-[42px] max-[900px]:h-[42px] inline-flex items-center justify-center rounded-full bg-peach text-green shrink-0">
                     <Icon name="heart" size={26} />
                   </span>
                   <div>
-                    <h3>Waktu untuk dirawat.</h3>
-                    <p>Lengkapi detail di bawah. Kami urus sisanya.</p>
+                    <h3 className="text-[22px] max-[900px]:text-[19px] max-[640px]:text-[21px]">
+                      Waktu untuk dirawat.
+                    </h3>
+                    <p className="text-[13px] max-[900px]:text-[11px] mt-[5px]">
+                      Lengkapi detail di bawah. Kami urus sisanya.
+                    </p>
                   </div>
                 </div>
-                <p className="required-note">Kolom bertanda * wajib diisi</p>
-                <fieldset disabled={state === "loading"}>
-                  <legend>
-                    <span>01</span>Pilihan layanan
+                <p className="text-[11px] mb-8">
+                  Kolom bertanda * wajib diisi
+                </p>
+                <fieldset
+                  disabled={state === "loading"}
+                  className="pt-0 px-0 pb-8 m-0 mb-7 border-b border-border min-w-0"
+                >
+                  <legend className="flex items-center gap-3 text-[18px] max-[640px]:text-[17px] font-bold pb-6">
+                    <span className="flex items-center justify-center h-[30px] w-[30px] rounded-full bg-peach text-[11px]">
+                      01
+                    </span>
+                    Pilihan layanan
                   </legend>
-                  <div className="form-grid">
-                    <label
-                      className={
-                        errors.service ? "field-error full-field" : "full-field"
-                      }
-                      htmlFor="field-service"
-                    >
+                  <div className="grid grid-cols-2 gap-6">
+                    <label className="col-span-full" htmlFor="field-service">
                       Layanan *
                       <select
                         {...attrs("service")}
+                        className={errInput("service")}
                         value={form.service}
                         onChange={(e) => update("service", e.target.value)}
                       >
@@ -210,7 +265,7 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                       </select>
                       {error("service")}
                     </label>
-                    <label className="full-field" htmlFor="field-package">
+                    <label className="col-span-full" htmlFor="field-package">
                       Paket
                       <select
                         id="field-package"
@@ -227,20 +282,22 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                     </label>
                   </div>
                 </fieldset>
-                <fieldset disabled={state === "loading"}>
-                  <legend>
-                    <span>02</span>Jadwal dan alamat
+                <fieldset
+                  disabled={state === "loading"}
+                  className="pt-0 px-0 pb-8 m-0 mb-7 border-b border-border min-w-0"
+                >
+                  <legend className="flex items-center gap-3 text-[18px] max-[640px]:text-[17px] font-bold pb-6">
+                    <span className="flex items-center justify-center h-[30px] w-[30px] rounded-full bg-peach text-[11px]">
+                      02
+                    </span>
+                    Jadwal dan alamat
                   </legend>
-                  <div className="form-grid">
-                    <label
-                      className={
-                        errors.date ? "field-error full-field" : "full-field"
-                      }
-                      htmlFor="field-date"
-                    >
+                  <div className="grid grid-cols-2 gap-6">
+                    <label className="col-span-full" htmlFor="field-date">
                       Tanggal kunjungan *
                       <input
                         {...attrs("date")}
+                        className={errInput("date")}
                         type="date"
                         min={today}
                         value={form.date}
@@ -248,14 +305,15 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                       />
                       {error("date")}
                     </label>
-                    <div
-                      className={`full-field time-field ${errors.time ? "field-error" : ""}`}
-                    >
-                      <span className="field-label" id="time-label">
+                    <div className="col-span-full">
+                      <span
+                        className="text-[14px] font-bold block mb-2"
+                        id="time-label"
+                      >
                         Waktu kunjungan *
                       </span>
                       <div
-                        className="time-chips"
+                        className="flex gap-2"
                         role="group"
                         aria-labelledby="time-label"
                       >
@@ -266,12 +324,16 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                             key={t}
                             aria-pressed={form.time === t}
                             onClick={() => update("time", t)}
-                            className={form.time === t ? "selected" : ""}
+                            className={`flex-1 flex max-[900px]:flex-col max-[640px]:flex-row max-[370px]:flex-col items-center justify-center gap-2 max-[900px]:gap-[3px] border rounded-[14px] py-3 px-[6px] text-left max-[900px]:text-center text-[13px] max-[640px]:text-[12px] hover:bg-peach/40 ${
+                              form.time === t
+                                ? "bg-peach border-green shadow-[0_0_0_1px_var(--green)]"
+                                : "bg-paper border-sage"
+                            }`}
                           >
-                            <Icon name="clock" size={17} />
+                            <Icon name="clock" size={17} className="text-sage" />
                             <span>
                               {t}
-                              <small>
+                              <small className="block text-[9px] max-[900px]:text-[8px]">
                                 {
                                   ["08.00–11.00", "11.00–14.00", "14.00–18.00"][
                                     i
@@ -284,15 +346,11 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                       </div>
                       {error("time")}
                     </div>
-                    <label
-                      className={
-                        errors.address ? "field-error full-field" : "full-field"
-                      }
-                      htmlFor="field-address"
-                    >
+                    <label className="col-span-full" htmlFor="field-address">
                       Alamat lengkap *
                       <textarea
                         {...attrs("address")}
+                        className={errInput("address")}
                         autoComplete="street-address"
                         placeholder="Nama jalan, nomor rumah, RT/RW, dan patokan"
                         value={form.address}
@@ -300,15 +358,11 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                       />
                       {error("address")}
                     </label>
-                    <label
-                      className={
-                        errors.city ? "field-error full-field" : "full-field"
-                      }
-                      htmlFor="field-city"
-                    >
+                    <label className="col-span-full" htmlFor="field-city">
                       Kecamatan dan kota *
                       <input
                         {...attrs("city")}
+                        className={errInput("city")}
                         autoComplete="address-level2"
                         placeholder="Contoh: Kebayoran Baru, Jakarta Selatan"
                         value={form.city}
@@ -318,20 +372,22 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                     </label>
                   </div>
                 </fieldset>
-                <fieldset disabled={state === "loading"}>
-                  <legend>
-                    <span>03</span>Data Anda
+                <fieldset
+                  disabled={state === "loading"}
+                  className="pt-0 px-0 pb-8 m-0 mb-7 border-b border-border min-w-0"
+                >
+                  <legend className="flex items-center gap-3 text-[18px] max-[640px]:text-[17px] font-bold pb-6">
+                    <span className="flex items-center justify-center h-[30px] w-[30px] rounded-full bg-peach text-[11px]">
+                      03
+                    </span>
+                    Data Anda
                   </legend>
-                  <div className="form-grid">
-                    <label
-                      className={
-                        errors.name ? "field-error full-field" : "full-field"
-                      }
-                      htmlFor="field-name"
-                    >
+                  <div className="grid grid-cols-2 gap-6">
+                    <label className="col-span-full" htmlFor="field-name">
                       Nama lengkap *
                       <input
                         {...attrs("name")}
+                        className={errInput("name")}
                         autoComplete="name"
                         placeholder="Nama panggilan hangat Anda"
                         value={form.name}
@@ -339,29 +395,36 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                       />
                       {error("name")}
                     </label>
-                    <label
-                      className={
-                        errors.phone ? "field-error full-field" : "full-field"
-                      }
-                      htmlFor="field-phone"
-                    >
+                    <label className="col-span-full" htmlFor="field-phone">
                       Nomor WhatsApp *
-                      <span className="phone-input">
-                        <span>+62</span>
+                      <span
+                        className={`mt-2 flex items-center rounded-2xl overflow-hidden focus-within:border-green focus-within:shadow-[0_0_0_1px_var(--green)] ${
+                          errors.phone
+                            ? "bg-peach border-2 border-green animate-shake"
+                            : "border border-sage"
+                        }`}
+                      >
+                        <span className="py-[10px] px-[15px] border-r border-border text-[14px] font-normal">
+                          +62
+                        </span>
                         <input
                           {...attrs("phone")}
                           type="tel"
                           inputMode="tel"
                           autoComplete="tel-national"
                           placeholder="812 3456 7890"
+                          className={`mt-0 border-0 shadow-none rounded-none ${
+                            errors.phone ? "bg-transparent" : ""
+                          }`}
                           value={form.phone}
                           onChange={(e) => update("phone", e.target.value)}
                         />
                       </span>
                       {error("phone")}
                     </label>
-                    <label className="full-field" htmlFor="field-notes">
-                      Catatan <span className="optional">(opsional)</span>
+                    <label className="col-span-full" htmlFor="field-notes">
+                      Catatan{" "}
+                      <span className="font-normal">(opsional)</span>
                       <textarea
                         id="field-notes"
                         placeholder="Ceritakan kebutuhan atau hal yang perlu kami ketahui"
@@ -371,14 +434,15 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                     </label>
                   </div>
                 </fieldset>
-                <label
-                  className={`consent ${errors.consent ? "field-error" : ""}`}
-                >
+                <label className="flex items-start gap-3 text-[13px] font-normal leading-[1.7] cursor-pointer min-h-11">
                   <input
                     {...attrs("consent")}
                     type="checkbox"
                     checked={form.consent}
                     onChange={(e) => update("consent", e.target.checked)}
+                    className={`appearance-auto w-[18px] h-[18px] min-h-[18px] p-0 shrink-0 mt-[3px] accent-green ${
+                      errors.consent ? "animate-shake" : ""
+                    }`}
                   />
                   <span>
                     Saya setuju dihubungi lewat WhatsApp untuk konfirmasi
@@ -386,18 +450,18 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                   </span>
                 </label>
                 {error("consent")}
-                <div className="mobile-summary">
-                  <h3>Ringkasan pesanan</h3>
-                  {orderSummary}
+                <div className="hidden max-[640px]:block bg-cream rounded-xl p-5 mt-6">
+                  <h3 className="text-[19px] mb-3">Ringkasan pesanan</h3>
+                  {renderOrderSummary("", "text-[23px]")}
                 </div>
                 <Button
                   type="submit"
                   disabled={state === "loading"}
-                  className="submit-btn"
+                  className="w-full mt-6 text-[14px] max-[900px]:text-[11px] max-[900px]:px-3 max-[640px]:text-[12px]"
                 >
                   {state === "loading" ? (
                     <>
-                      <span className="spinner" />
+                      <span className="inline-block w-[18px] h-[18px] border-2 border-sage border-t-paper rounded-full animate-spin" />
                       Menyiapkan pesanan...
                     </>
                   ) : (
@@ -406,8 +470,8 @@ export default function Booking({ params }: { params: URLSearchParams }) {
                     </>
                   )}
                 </Button>
-                <div className="form-privacy">
-                  <Icon name="shield" size={16} />
+                <div className="flex items-start justify-center gap-[7px] text-[10px] mt-[18px] text-center">
+                  <Icon name="shield" size={16} className="text-sage mt-[2px]" />
                   <span>
                     Data hanya diteruskan saat Anda mengirim pesan di WhatsApp.
                     <br />
@@ -417,61 +481,85 @@ export default function Booking({ params }: { params: URLSearchParams }) {
               </form>
             )}
           </div>
-          <aside className="booking-sidebar">
-            <div className="card summary-card">
-              <span className="eyebrow">PILIHAN KELUARGA ANDA</span>
-              <h3>Ringkasan pesanan</h3>
-              {orderSummary}
-              <div className="summary-bottom">
+          <aside className="grid gap-6 max-[640px]:gap-5">
+            <div className="border border-border rounded-2xl bg-peach p-8 max-[1100px]:p-[26px] max-[900px]:py-6 max-[900px]:px-5 max-[640px]:hidden">
+              <span className="block text-[9px] font-extrabold tracking-[2px] mb-4">
+                PILIHAN KELUARGA ANDA
+              </span>
+              <h3 className="text-[24px] mb-6">Ringkasan pesanan</h3>
+              {renderOrderSummary()}
+              <div className="text-[11px] border-t border-border mt-6 pt-[18px] flex items-center gap-2">
                 <Icon name="heart" size={18} />
                 Perhatian hangat, langsung di rumah.
               </div>
             </div>
-            <div className="card contact-card">
-              <h3>Kami siap mendengarkan</h3>
-              <p>Lebih nyaman bertanya langsung?</p>
-              <a href={whatsapp()} target="_blank" rel="noreferrer">
-                <Icon name="message" size={20} />
+            <div className="border border-border rounded-2xl bg-paper p-8 max-[1100px]:p-[26px] max-[900px]:py-6 max-[900px]:px-5 max-[640px]:py-7 max-[640px]:px-6">
+              <h3 className="text-[21px] max-[640px]:text-[22px] mb-[14px]">
+                Kami siap mendengarkan
+              </h3>
+              <p className="text-[13px] mb-5">Lebih nyaman bertanya langsung?</p>
+              <a
+                href={whatsapp()}
+                target="_blank"
+                rel="noreferrer"
+                className="flex gap-[10px] items-center text-[12px] min-h-11"
+              >
+                <Icon name="message" size={20} className="text-sage" />
                 +62 812-3456-7890
               </a>
-              <a href="mailto:halo@joya.example">
-                <Icon name="mail" size={20} />
+              <a
+                href="mailto:halo@joya.example"
+                className="flex gap-[10px] items-center text-[12px] min-h-11"
+              >
+                <Icon name="mail" size={20} className="text-sage" />
                 halo@joya.example
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer">
-                <Icon name="instagram" size={20} />
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                className="flex gap-[10px] items-center text-[12px] min-h-11"
+              >
+                <Icon name="instagram" size={20} className="text-sage" />
                 @joyababyandmomcare
               </a>
-              <Button secondary href={whatsapp()}>
+              <Button secondary href={whatsapp()} className="w-full mt-5 text-[13px]">
                 Chat dengan Joya
               </Button>
+              <small className="block text-center text-[10px] mt-3">
+                Kontak contoh untuk mockup
+              </small>
             </div>
-            <div className="card area-card">
-              <h3>Area layanan</h3>
+            <div className="border border-border rounded-2xl bg-paper p-8 max-[1100px]:p-[26px] max-[900px]:py-6 max-[900px]:px-5 max-[640px]:py-7 max-[640px]:px-6">
+              <h3 className="text-[21px] max-[640px]:text-[22px] mb-[14px]">
+                Area layanan
+              </h3>
               <div
-                className="map-placeholder"
+                className="relative h-[190px] overflow-hidden rounded-xl mt-5 bg-cream"
                 aria-label="Placeholder peta area layanan"
               >
-                <div className="map-road road-1" />
-                <div className="map-road road-2" />
-                <div className="map-road road-3" />
-                <span className="map-park" />
-                <span className="map-pin">
+                <div className="h-[14px] w-[150%] absolute bg-paper top-1/2 -left-[20%] -rotate-[35deg] border-y border-border" />
+                <div className="h-[14px] w-[150%] absolute bg-paper top-[35%] -left-[20%] rotate-[25deg] border-y border-border" />
+                <div className="h-[14px] w-[150%] absolute bg-paper top-1/2 -left-[20%] rotate-[85deg] border-y border-border" />
+                <span className="absolute bg-sage/30 w-20 h-[70px] rounded-[30px_10px_25px_10px] left-5 top-[18px]" />
+                <span className="absolute top-[40%] left-[46%] text-green z-2">
                   <Icon name="location" size={32} />
                 </span>
-                <span className="map-label">JAWA TIMUR</span>
+                <span className="absolute bottom-[10px] right-3 text-[9px] tracking-[1px]">
+                  JAWA TIMUR
+                </span>
               </div>
-              <p>
+              <p className="flex gap-[6px] text-[11px] mt-4 mb-2">
                 <Icon name="location" size={18} />
                 Banyuwangi · Jember · Situbondo
               </p>
-              <small>
+              <small className="block text-[10px]">
                 Area layanan contoh. Tanyakan ketersediaan untuk alamat Anda.
               </small>
             </div>
           </aside>
         </div>
       </section>
-    </>
+    </div>
   );
 }

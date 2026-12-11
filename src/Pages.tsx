@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import AOS from "aos";
 import {
   Accordion,
   ArticleCard,
@@ -32,6 +33,10 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
     setFilter(params.get("filter") || "Semua");
   }, [params]);
 
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [filter]);
+
   const getSuitableFor = (category: string) => {
     switch (category) {
       case "Ibu":
@@ -48,54 +53,72 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
   };
 
   return (
-    <>
+    <div className="bg-paper min-h-screen">
       <PageHeader
         label="Layanan"
         title="Layanan Joya"
         subtitle="Perawatan penuh perhatian untuk ibu, bayi, dan anak, langsung di rumah."
       />
-      <section className="section" style={{ background: "var(--papper)" }}>
-        <div className="container">
-          <div className="filter-bar">
+      <section className="py-24 max-[640px]:py-16">
+        <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4">
+          <div className="flex items-center justify-between gap-6 mb-10 max-[640px]:block max-[640px]:mb-8">
             <Segmented
               options={services_categories}
               value={filter}
               onChange={setFilter}
             />
-            <span className="small-text">
+            <span className="text-[14px] max-[640px]:block max-[640px]:mt-[14px] max-[640px]:text-center max-[640px]:text-[12px]">
               Perawatan hangat, sesuai kebutuhan Anda
             </span>
           </div>
-          <div className="service-grid" key={filter}>
+          <div
+            className="grid grid-cols-3 max-[900px]:grid-cols-2 max-[640px]:grid-cols-1 gap-6"
+            key={filter}
+          >
             {services
               .filter((s) => filter === "Semua" || s.category === filter)
               .map((s, i) => {
                 const isMom = s.category === "Ibu";
                 return (
                   <article
-                    className="service-card card"
-                    style={{ animationDelay: `${i * 50}ms` }}
+                    className="group border border-border rounded-2xl bg-paper p-0 overflow-hidden flex flex-col transition-[transform,box-shadow] duration-300 ease-soft hover:-translate-y-[6px]! hover:shadow-[0_12px_24px_rgb(31_59_42/8%)]"
+                    data-aos="fade-up"
+                    data-aos-duration="400"
+                    data-aos-delay={Math.min(i * 50, 300)}
                     key={s.id}
                   >
                     <div
-                      className={`service-art service-art-${
-                        isMom ? "ibu" : "bayi"
+                      className={`h-[190px] overflow-hidden flex justify-center items-center [&_svg]:w-full [&_svg]:h-[145%] [&_svg]:transition-transform [&_svg]:duration-400 [&_svg]:ease-soft group-hover:[&_svg]:scale-[1.04] ${
+                        isMom ? "bg-peach" : "bg-sage/30"
                       }`}
                     >
                       <MotherScene variant={isMom ? 0 : 2} />
                     </div>
-                    <div className="service-card-body">
-                      <span className="chip">{s.category}</span>
-                      <h3>{s.name}</h3>
-                      <p>{s.description}</p>
-                      <div className="service-price">
-                        <span>Mulai dari</span>
-                        <strong>{money(s.price)}</strong>
+                    <div className="p-6 flex flex-col flex-1 items-start">
+                      <span className="inline-flex items-center rounded-[99px] bg-peach py-[5px] px-[13px] text-[12px] font-bold leading-[1.6]">
+                        {s.category}
+                      </span>
+                      <h3 className="text-[21px] max-[640px]:text-[23px] mt-[15px] mb-3 min-h-[55px] max-[640px]:min-h-0">
+                        {s.name}
+                      </h3>
+                      <p className="text-[14px] flex-1">{s.description}</p>
+                      <div className="mt-6 mb-[18px]">
+                        <span className="text-[12px] block">Mulai dari</span>
+                        <strong className="font-display text-[25px] font-medium">
+                          {money(s.price)}
+                        </strong>
                       </div>
-                      <Button href={`/pesan?layanan=${s.id}`}>
+                      <Button
+                        href={`/pesan?layanan=${s.id}`}
+                        className="w-full text-[12px] max-[640px]:text-[13px] min-h-[46px]"
+                      >
                         Pesan layanan ini <Icon name="arrow" size={17} />
                       </Button>
-                      <Button secondary onClick={() => setDetail(s)}>
+                      <Button
+                        secondary
+                        onClick={() => setDetail(s)}
+                        className="w-full text-[12px] max-[640px]:text-[13px] min-h-[46px] mt-[10px]"
+                      >
                         Detail layanan
                       </Button>
                     </div>
@@ -103,18 +126,20 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
                 );
               })}
           </div>
-          <div className="help-card">
-            <span className="round-icon">
+          <div className="bg-cream rounded-2xl p-8 max-[640px]:py-8 max-[640px]:px-6 flex max-[640px]:flex-col items-center max-[640px]:text-center gap-6 max-[640px]:gap-5 mt-14 max-[640px]:mt-10">
+            <span className="w-16 h-16 inline-flex items-center justify-center rounded-full bg-paper text-sage shrink-0">
               <Icon name="message" size={30} />
             </span>
             <div>
-              <h3>Bingung memilih layanan?</h3>
-              <p>
+              <h3 className="max-[640px]:text-[22px]">
+                Bingung memilih layanan?
+              </h3>
+              <p className="text-[14px] max-[640px]:text-[13px] mt-2">
                 Ceritakan usia si kecil atau keluhan Anda. Kami bantu temukan
                 perawatan yang sesuai.
               </p>
             </div>
-            <Button href={whatsapp()}>
+            <Button href={whatsapp()} className="ml-auto max-[640px]:ml-0">
               Tanya Joya <Icon name="arrow" size={18} />
             </Button>
           </div>
@@ -122,39 +147,50 @@ export function ServicesPage({ params }: { params: URLSearchParams }) {
       </section>
 
       {detail && (
-        <Modal className="side-modal" label={detail.name} close={close}>
-          <div className="detail-art">
+        <Modal variant="side" label={detail.name} close={close}>
+          <div className="h-[220px] bg-peach rounded-2xl mb-6 overflow-hidden flex justify-center [&_svg]:h-[130%] [&_svg]:-mt-5">
             <MotherScene variant={detail.category === "Ibu" ? 0 : 2} />
           </div>
-          <span className="chip">{detail.category}</span>
-          <h2>{detail.name}</h2>
-          <p>{detail.description}</p>
-          <h3>Yang Anda dapatkan</h3>
-          <ul className="check-list">
+          <span className="inline-flex items-center rounded-[99px] bg-peach py-[5px] px-[13px] text-[12px] font-bold leading-[1.6]">
+            {detail.category}
+          </span>
+          <h2 className="text-[32px] max-[640px]:text-[30px] mt-4 mb-5">
+            {detail.name}
+          </h2>
+          <p className="text-[14px] mb-5">{detail.description}</p>
+          <h3 className="text-[19px] mt-7 mb-4">Yang Anda dapatkan</h3>
+          <ul className="grid gap-3 p-0 list-none">
             {detail.features.map((f) => (
-              <li key={f}>
-                <Icon name="check" size={19} />
+              <li key={f} className="flex items-start gap-[10px] text-[13px]">
+                <Icon name="check" size={19} className="mt-[2px] text-sage" />
                 {f}
               </li>
             ))}
           </ul>
-          <h3>Cocok untuk</h3>
-          <p>{getSuitableFor(detail.category)}</p>
-          <p className="notice">
+          <h3 className="text-[19px] mt-7 mb-4">Cocok untuk</h3>
+          <p className="text-[14px] mb-5">{getSuitableFor(detail.category)}</p>
+          <p className="bg-peach/40 rounded-xl p-4 text-[13px] mb-5">
             Jarak rumah lebih dari 3 km dikenakan biaya transport. Kondisi dan
             kebutuhan akan didiskusikan sebelum kunjungan, serta layanan ini
             tidak menggantikan pemeriksaan dokter.
           </p>
-          <div className="price">
+          <div className="font-display text-[31px] font-semibold mt-6 mb-6 whitespace-nowrap tracking-[-1px]">
             {money(detail.price)}
-            <span> / sesi</span>
+            <span className="font-sans text-[11px] font-normal tracking-normal">
+              {" "}
+              / sesi
+            </span>
           </div>
-          <Button href={`/pesan?layanan=${detail.id}`} onClick={close}>
+          <Button
+            href={`/pesan?layanan=${detail.id}`}
+            onClick={close}
+            className="w-full"
+          >
             Pesan layanan ini <Icon name="arrow" size={18} />
           </Button>
         </Modal>
       )}
-    </>
+    </div>
   );
 }
 
@@ -170,56 +206,64 @@ export function PackagesPage() {
     "Pendampingan WhatsApp",
   ];
   const values = [
-    ["1 kali", "4 kali", "6 kali", "10 kali"],
-    [
-      "1 layanan",
-      "Sesuai kebutuhan",
-      "Kombinasi ibu & bayi",
-      "Kombinasi ibu & bayi",
-    ],
-    ["30 menit", "60 menit", "90 menit", "120 menit"],
-    ["check", "check", "check", "check"],
-    ["minus", "check", "check", "check"],
+    ["1 kali", "4 kali", "6 kali"],
+    ["1 layanan", "Sesuai kebutuhan", "Kombinasi ibu & bayi"],
+    ["60 menit", "60 menit", "90 menit"],
+    ["check", "check", "check"],
+    ["minus", "check", "check"],
   ];
   return (
-    <>
+    <div className="bg-paper min-h-screen">
       <PageHeader
         label="Paket & Harga"
         title="Paket dan Harga"
         subtitle="Pilih perhatian yang paling sesuai untuk keluarga Anda."
       />
-      <section className="section">
-        <div className="container">
-          <div className="center-filter">
+      <section className="py-24 max-[640px]:py-16">
+        <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4">
+          <div className="text-center mb-12 max-[640px]:mb-10">
             <Segmented
               options={["Perawatan Ibu", "Perawatan Bayi", "Ibu & Bayi"]}
               value={category}
               onChange={setCategory}
+              buttonClassName="max-[640px]:px-2 max-[640px]:text-[10px]"
             />
           </div>
           <PackageCards multiplier={multiplier} category={category} />
-          <div className="comparison section">
+          <div className="py-24 max-[640px]:pt-24 max-[640px]:pb-14">
             <SectionHeading
               eyebrow="LEBIH MUDAH MEMILIH"
               title="Bandingkan paket"
               center
             />
-            <div className="comparison-table">
-              <table>
+            <div className="overflow-auto rounded-2xl border border-border max-[640px]:hidden">
+              <table className="w-full border-collapse text-[13px] text-left bg-paper">
                 <thead>
                   <tr>
-                    <th>Yang Anda dapatkan</th>
+                    <th className="p-[22px] border-b border-border bg-peach font-bold">
+                      Yang Anda dapatkan
+                    </th>
                     {packages.map((p) => (
-                      <th key={p.name}>{p.name}</th>
+                      <th
+                        key={p.name}
+                        className="p-[22px] border-b border-border bg-peach font-bold"
+                      >
+                        {p.name}
+                      </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((r, i) => (
-                    <tr key={r}>
-                      <th>{r}</th>
+                    <tr key={r} className="hover:bg-peach/40">
+                      <th className="p-[22px] border-b border-border font-semibold">
+                        {r}
+                      </th>
                       {values[i].map((v, k) => (
-                        <td key={k}>
+                        <td
+                          key={k}
+                          className="p-[22px] border-b border-border text-center [&_svg]:m-auto [&_svg]:text-sage"
+                        >
                           {v === "check" || v === "minus" ? (
                             <Icon name={v} size={19} />
                           ) : (
@@ -232,7 +276,7 @@ export function PackagesPage() {
                 </tbody>
               </table>
             </div>
-            <div className="comparison-mobile">
+            <div className="hidden max-[640px]:block">
               <Accordion
                 items={packages.map((p) => ({
                   question: p.name,
@@ -241,14 +285,14 @@ export function PackagesPage() {
               />
             </div>
           </div>
-          <div className="narrow">
+          <div className="max-w-[768px] mx-auto">
             <SectionHeading title="Sebelum memilih paket" center />
             <Accordion items={[faqs[4], faqs[1], faqs[5]]} />
           </div>
         </div>
       </section>
       <CTA />
-    </>
+    </div>
   );
 }
 
@@ -257,41 +301,49 @@ export function AboutPage() {
   const close = useCallback(() => setGallery(null), []);
   const names = ["Anisa Putri", "Maya Kartika", "Rani Permata", "Dewi Lestari"];
   return (
-    <>
-      <section className="about-hero">
-        <div className="container two-columns">
+    <div className="">
+      <section className="pt-10 pb-16 max-[640px]:pt-7 max-[640px]:pb-8">
+        <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4 grid grid-cols-2 max-[640px]:grid-cols-1 gap-12 max-[900px]:gap-6 max-[640px]:gap-2 items-center">
           <div>
-            <div className="breadcrumb">
-              <a href="/">Beranda</a>
+            <div className="flex items-center gap-[9px] max-[640px]:gap-[6px] text-[12px] max-[640px]:text-[10px] mb-[30px] max-[640px]:mb-7">
+              <a href="/" className="hover:underline">
+                Beranda
+              </a>
               <Icon name="chevron" size={14} />
               Tentang Kami
             </div>
-            <span className="eyebrow">KENAL LEBIH DEKAT</span>
-            <h1>Kami hadir untuk menemani ibu dan si kecil.</h1>
-            <p>
+            <span className="block text-[11px] max-[640px]:text-[9px] font-extrabold tracking-[2px] mb-4">
+              KENAL LEBIH DEKAT
+            </span>
+            <h1 className="text-[46px] max-[900px]:text-[38px] max-[640px]:text-[36px]">
+              Kami hadir untuk menemani ibu dan si kecil.
+            </h1>
+            <p className="mt-5 text-[15px] max-[900px]:text-[14px] max-[640px]:leading-[1.85]">
               Menjadi orang tua adalah perjalanan penuh cinta, sekaligus hal-hal
               baru. Kami percaya, ibu tidak perlu menjalaninya sendirian.
             </p>
-            <p>
+            <p className="mt-5 text-[15px] max-[900px]:text-[14px] max-[640px]:leading-[1.85]">
               Joya lahir dari keinginan sederhana: membawa perhatian dan
               perawatan hangat ke tempat paling nyaman, rumah Anda. Kami ingin
               memberi ruang bagi ibu untuk beristirahat, belajar, dan menikmati
               momen bersama si kecil.
             </p>
-            <span className="handwritten">Dengan hati, dari rumah.</span>
+            <span className="inline-block font-display italic text-[22px] mt-6">
+              Dengan hati, dari rumah.
+            </span>
           </div>
-          <MotherScene className="about-illustration" />
+          <MotherScene className="w-full animate-float max-[640px]:max-h-[350px] motion-reduce:animate-none" />
         </div>
       </section>
-      <section className="section values-section">
-        <div className="container">
+      <section className="py-24 max-[640px]:py-16 bg-paper">
+        <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4">
           <SectionHeading
             eyebrow="YANG KAMI PEGANG"
             title="Nilai Joya"
             subtitle="Perhatian kecil yang mendasari setiap kunjungan."
             center
           />
-          <div className="values-grid">
+          <div className="grid grid-cols-3 max-[640px]:grid-cols-1 gap-6 max-[900px]:gap-4 text-center">
             {[
               {
                 title: "Hangat",
@@ -308,33 +360,46 @@ export function AboutPage() {
                 icon: "leaf",
                 text: "Komunikasi yang terbuka, informasi yang jelas, dan perhatian yang tulus.",
               },
-            ].map((v) => (
-              <article className="card reveal" key={v.title}>
-                <span className="round-icon">
+            ].map((v, i) => (
+              <article
+                className="border border-border rounded-2xl bg-paper p-8 max-[900px]:py-6 max-[900px]:px-5 max-[640px]:p-8"
+                data-aos="fade-up"
+                data-aos-delay={i * 80}
+                key={v.title}
+              >
+                <span className="w-16 h-16 inline-flex items-center justify-center rounded-full bg-cream text-sage shrink-0">
                   <Icon name={v.icon} size={30} />
                 </span>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
+                <h3 className="mt-5 mb-3 max-[640px]:text-[23px]">
+                  {v.title}
+                </h3>
+                <p className="text-[14px]">{v.text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
-      <section className="section">
-        <div className="container">
+      <section className="py-24 max-[640px]:py-16">
+        <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4">
           <SectionHeading
             eyebrow="WAJAH DI BALIK PERHATIAN"
             title="Berkenalan dengan tim Joya"
             subtitle="Sosok-sosok hangat yang siap mendampingi keluarga Anda."
           />
-          <div className="team-grid">
+          <div className="grid grid-cols-4 max-[900px]:grid-cols-2 max-[640px]:grid-cols-[repeat(2,minmax(0,1fr))] gap-6 max-[1100px]:gap-4 max-[900px]:gap-6 max-[640px]:gap-4">
             {names.map((name, i) => (
               <article
-                className="team-card card reveal"
+                className="group border border-border rounded-2xl bg-paper p-0 overflow-hidden"
+                data-aos="fade-up"
+                data-aos-delay={i * 80}
                 tabIndex={0}
                 key={name}
               >
-                <div className={`team-avatar avatar-${i}`}>
+                <div
+                  className={`h-[205px] max-[900px]:h-[260px] max-[640px]:h-[155px] relative overflow-hidden [&_svg]:w-full [&_svg]:h-full ${
+                    i === 1 || i === 3 ? "bg-sage/30" : "bg-peach"
+                  }`}
+                >
                   <svg
                     viewBox="0 0 200 180"
                     role="img"
@@ -365,14 +430,16 @@ export function AboutPage() {
                       strokeLinecap="round"
                     />
                   </svg>
-                  <div className="team-bio">
+                  <div className="absolute inset-x-0 bottom-0 bg-green text-cream text-[12px] max-[640px]:text-[9px] p-4 max-[640px]:p-3 translate-y-full transition-transform duration-[250ms] ease-soft group-hover:translate-y-0 group-focus:translate-y-0">
                     “Senang bisa mendampingi keluarga menemukan ritme dan
                     kenyamanannya sendiri.”
                   </div>
                 </div>
-                <div className="team-info">
-                  <h3>{name}</h3>
-                  <p>
+                <div className="py-6 px-5 max-[1100px]:py-5 max-[1100px]:px-[14px] max-[900px]:p-6 max-[640px]:py-4 max-[640px]:px-3">
+                  <h3 className="text-[19px] max-[900px]:text-[23px] max-[640px]:text-[17px]">
+                    {name}
+                  </h3>
+                  <p className="text-[12px] max-[640px]:text-[10px] max-[640px]:min-h-8 mt-[6px]">
                     {
                       [
                         "Bidan",
@@ -382,7 +449,9 @@ export function AboutPage() {
                       ][i]
                     }
                   </p>
-                  <span className="chip">Sertifikasi (placeholder)</span>
+                  <span className="inline-flex items-center rounded-[99px] bg-peach py-[5px] px-[13px] max-[640px]:px-2 text-[9px] max-[900px]:text-[11px] max-[640px]:text-[7px] font-bold leading-[1.6] mt-4 max-[640px]:mt-[10px]">
+                    Sertifikasi (placeholder)
+                  </span>
                 </div>
               </article>
             ))}
@@ -390,24 +459,30 @@ export function AboutPage() {
         </div>
       </section>
       <Testimonials />
-      <section className="section">
-        <div className="container">
+      <section className="py-24 max-[640px]:py-16">
+        <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4">
           <SectionHeading
             eyebrow="MOMEN BERSAMA"
             title="Kehangatan dalam setiap kunjungan"
             subtitle="Ilustrasi momen kecil dalam perjalanan merawat keluarga."
           />
-          <div className="gallery-grid">
+          <div className="grid grid-cols-3 max-[640px]:grid-cols-2 gap-6 max-[640px]:gap-4 items-stretch">
             {Array.from({ length: 6 }, (_, i) => (
               <button
-                className="gallery-item"
+                className="group overflow-hidden relative rounded-2xl [&:nth-child(3n+2)]:row-span-1 [&:nth-child(3n+2)]:mt-6 max-[640px]:[&:nth-child(3n+2)]:mt-0 max-[640px]:[&:nth-child(even)]:mt-5"
                 key={i}
                 onClick={() => setGallery(i)}
                 aria-label={`Buka ilustrasi galeri ${i + 1}`}
               >
-                <ArticleArt variant={i} />
-                <span>
-                  <Icon name="search" />
+                <ArticleArt
+                  variant={i}
+                  className="h-[250px] max-[640px]:h-[170px] group-[&:nth-child(3n+2)]:h-[275px] max-[640px]:group-[&:nth-child(3n+2)]:h-[170px]"
+                />
+                <span className="absolute inset-0 flex items-center justify-center gap-2 max-[640px]:gap-[5px] bg-cream/80 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-[640px]:text-[10px]">
+                  <Icon
+                    name="search"
+                    className="max-[640px]:h-[15px] max-[640px]:w-[15px]"
+                  />
                   Lihat momen
                 </span>
               </button>
@@ -418,22 +493,25 @@ export function AboutPage() {
       <CTA />
       {gallery !== null && (
         <Modal
-          className="lightbox"
+          variant="lightbox"
           label={`Galeri ilustrasi ${gallery + 1}`}
           close={close}
         >
-          <ArticleArt variant={gallery} />
-          <div className="lightbox-controls">
+          <ArticleArt
+            variant={gallery}
+            className="h-[450px] max-[640px]:h-[300px] rounded-2xl"
+          />
+          <div className="flex gap-6 max-[640px]:gap-2 items-center justify-between pt-4 px-2 pb-0 text-[13px] max-[640px]:text-[10px]">
             <button
-              className="icon-button"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-full bg-paper border border-border transition-[background-color,transform] duration-200 hover:bg-peach active:scale-[0.97]"
               aria-label="Ilustrasi sebelumnya"
               onClick={() => setGallery((gallery + 5) % 6)}
             >
-              <Icon name="arrow" className="rotate-arrow" />
+              <Icon name="arrow" className="rotate-180" />
             </button>
             <span>Momen bersama Joya · {gallery + 1} / 6</span>
             <button
-              className="icon-button"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-full bg-paper border border-border transition-[background-color,transform] duration-200 hover:bg-peach active:scale-[0.97]"
               aria-label="Ilustrasi berikutnya"
               onClick={() => setGallery((gallery + 1) % 6)}
             >
@@ -442,7 +520,7 @@ export function AboutPage() {
           </div>
         </Modal>
       )}
-    </>
+    </div>
   );
 }
 
@@ -451,6 +529,9 @@ export function ArticlesPage() {
   const [category, setCategory] = useState("Semua");
   const [limit, setLimit] = useState(6);
   const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [category, query, limit]);
   const results = articles.filter(
     (a) =>
       (category === "Semua" || a.category === category) &&
@@ -466,15 +547,15 @@ export function ArticlesPage() {
     }, 600);
   }
   return (
-    <>
+    <div className="bg-paper min-h-screen">
       <PageHeader
         label="Artikel"
         title="Ruang cerita & belajar"
         subtitle="Bacaan hangat untuk menemani setiap langkah menjadi orang tua."
       />
-      <section className="section">
-        <div className="container">
-          <div className="article-toolbar">
+      <section className="py-24 max-[640px]:py-16">
+        <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4">
+          <div className="flex justify-between items-center gap-6 mb-10 max-[1100px]:flex-wrap max-[640px]:flex-col-reverse max-[640px]:items-stretch max-[640px]:mb-8 max-[640px]:gap-5">
             <Segmented
               options={["Semua", "Kehamilan", "Pasca Melahirkan", "Bayi"]}
               value={category}
@@ -482,58 +563,90 @@ export function ArticlesPage() {
                 setCategory(v);
                 setLimit(6);
               }}
+              buttonClassName="text-[12px] px-5 max-[640px]:text-[9px] max-[640px]:px-[7px]"
             />
-            <label className="search-field">
-              <Icon name="search" size={20} />
+            <label className="flex items-center gap-2 border border-sage bg-paper rounded-2xl pl-4 max-w-[275px] max-[640px]:max-w-none focus-within:outline-2 focus-within:outline-green focus-within:outline-offset-2">
+              <Icon name="search" size={20} className="text-sage" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cari artikel..."
                 aria-label="Cari artikel"
+                className="mt-0 border-0 bg-transparent shadow-none pl-0 text-[14px] focus:shadow-none"
               />
             </label>
           </div>
           {featured && (
             <a
               href={`/artikel/${articles[0].slug}`}
-              className="featured-article card"
+              className="group border border-border rounded-2xl bg-paper grid grid-cols-[1.05fr_1fr] max-[640px]:grid-cols-1 p-0 overflow-hidden mb-12 max-[640px]:mb-8 transition-shadow duration-300 hover:shadow-[0_12px_24px_rgb(31_59_42/8%)]"
             >
-              <div className="featured-art">
-                <ArticleArt variant={0} />
+              <div className="flex bg-peach">
+                <ArticleArt
+                  variant={0}
+                  className="h-full min-h-[400px] max-[640px]:min-h-[240px] max-[640px]:h-[240px]"
+                />
               </div>
-              <div>
-                <span className="eyebrow">PILIHAN JOYA</span>
-                <span className="chip">{articles[0].category}</span>
-                <h2>{articles[0].title}</h2>
-                <p>{articles[0].excerpt}</p>
-                <span className="article-meta">
-                  <Icon name="clock" size={16} />
+              <div className="p-10 max-[900px]:p-7 max-[640px]:p-[26px]">
+                <span className="block text-[10px] font-extrabold tracking-[2px] mb-4">
+                  PILIHAN JOYA
+                </span>
+                <span className="inline-flex items-center rounded-[99px] bg-peach py-[5px] px-[13px] text-[12px] font-bold leading-[1.6]">
+                  {articles[0].category}
+                </span>
+                <h2 className="text-[34px] max-[900px]:text-[29px] mt-[18px]">
+                  {articles[0].title}
+                </h2>
+                <p className="text-[14px] max-[640px]:text-[13px] mt-4">
+                  {articles[0].excerpt}
+                </p>
+                <span className="flex items-center gap-2 text-[11px] mt-5">
+                  <Icon name="clock" size={16} className="text-sage" />
                   {articles[0].time} baca
                 </span>
-                <span className="text-link">
-                  Baca selengkapnya <Icon name="arrow" size={19} />
+                <span className="inline-flex gap-[10px] items-center font-bold text-[13px] min-h-11 mt-3">
+                  Baca selengkapnya{" "}
+                  <Icon
+                    name="arrow"
+                    size={19}
+                    className="transition-transform duration-[250ms] ease-soft group-hover:translate-x-[5px]"
+                  />
                 </span>
               </div>
             </a>
           )}
-          <div className="article-grid" key={category + query}>
-            {shown.map((article) => (
-              <ArticleCard article={article} key={article.slug} />
+          <div
+            className="grid grid-cols-3 max-[640px]:grid-cols-1 gap-x-6 gap-y-8 max-[900px]:gap-x-4 max-[900px]:gap-y-6 max-[640px]:gap-6"
+            key={category + query}
+          >
+            {shown.map((article, i) => (
+              <ArticleCard
+                article={article}
+                delay={(i % 3) * 80}
+                key={article.slug}
+              />
             ))}
             {loading &&
               [0, 1, 2].map((v) => (
-                <div className="skeleton-card" key={v}>
-                  <span />
-                  <span />
-                  <span />
+                <div
+                  className="rounded-2xl p-6 border border-border animate-skeleton"
+                  key={v}
+                >
+                  <span className="block h-[190px] bg-border rounded-lg mt-0" />
+                  <span className="block h-5 bg-border rounded-lg mt-4" />
+                  <span className="block h-5 bg-border rounded-lg mt-4 w-[60%]" />
                 </div>
               ))}
           </div>
           {!results.length && (
-            <div className="empty-state">
-              <Icon name="search" size={40} />
+            <div className="text-center py-16 px-5">
+              <Icon
+                name="search"
+                size={40}
+                className="text-sage mx-auto mb-5"
+              />
               <h3>Belum ada artikel yang cocok</h3>
-              <p>Coba kata kunci lain, ya.</p>
+              <p className="mt-[14px] mb-6">Coba kata kunci lain, ya.</p>
               <Button
                 secondary
                 onClick={() => {
@@ -546,7 +659,7 @@ export function ArticlesPage() {
             </div>
           )}
           {limit < results.length && (
-            <div className="center-link">
+            <div className="text-center mt-8">
               <Button secondary onClick={loadMore} disabled={loading}>
                 {loading ? "Memuat artikel..." : "Muat lebih banyak"}
                 <Icon name="down" size={18} />
@@ -556,7 +669,7 @@ export function ArticlesPage() {
         </div>
       </section>
       <CTA />
-    </>
+    </div>
   );
 }
 
@@ -565,9 +678,10 @@ export function ArticleDetail({ slug }: { slug: string }) {
   const [progress, setProgress] = useState(0);
   const [section, setSection] = useState("mengenal");
   const [copied, setCopied] = useState(false);
+  const bodyRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const scroll = () => {
-      const body = document.querySelector(".article-body") as HTMLElement;
+      const body = bodyRef.current;
       if (!body) return;
       setProgress(
         Math.min(
@@ -591,12 +705,12 @@ export function ArticleDetail({ slug }: { slug: string }) {
   }, [slug]);
   if (!article)
     return (
-      <>
+      <div className="bg-paper min-h-screen">
         <PageHeader title="Artikel belum ditemukan" label="Artikel" />
-        <div className="section container">
+        <div className="py-24 max-[640px]:py-16 mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4">
           <Button href="/artikel">Kembali ke Artikel</Button>
         </div>
-      </>
+      </div>
     );
   const titles =
     article.category === "Bayi"
@@ -623,100 +737,137 @@ export function ArticleDetail({ slug }: { slug: string }) {
         : "smooth",
     });
   return (
-    <>
-      <div className="reading-progress" style={{ width: `${progress}%` }} />
-      <section className="article-detail-header">
-        <div className="container narrow">
-          <div className="breadcrumb">
-            <a href="/">Beranda</a>
+    <div className="bg-paper min-h-screen">
+      <div
+        className="h-[2px] bg-green fixed top-0 left-0 z-[45] transition-[width] duration-100"
+        style={{ width: `${progress}%` }}
+      />
+      <section className="text-center max-[640px]:text-left pt-10 pb-12 max-[640px]:pt-7 max-[640px]:pb-8">
+        <div className="mx-auto w-full max-w-[768px] px-8 max-[640px]:px-5 max-[370px]:px-4">
+          <div className="flex items-center justify-center max-[640px]:justify-start gap-[9px] max-[640px]:gap-[6px] text-[12px] max-[640px]:text-[10px] mb-[30px] max-[640px]:mb-7">
+            <a href="/" className="hover:underline">
+              Beranda
+            </a>
             <Icon name="chevron" size={14} />
-            <a href="/artikel">Artikel</a>
+            <a href="/artikel" className="hover:underline">
+              Artikel
+            </a>
             <Icon name="chevron" size={14} />
             <span>{article.category}</span>
           </div>
-          <span className="chip">{article.category}</span>
-          <h1>{article.title}</h1>
-          <p>{article.excerpt}</p>
-          <div className="article-meta">
-            <Icon name="clock" size={16} />
+          <span className="inline-flex items-center rounded-[99px] bg-peach py-[5px] px-[13px] text-[12px] font-bold leading-[1.6]">
+            {article.category}
+          </span>
+          <h1 className="mt-5 max-[640px]:text-[36px]">{article.title}</h1>
+          <p className="mt-5 max-[640px]:text-[14px]">{article.excerpt}</p>
+          <div className="flex items-center justify-center max-[640px]:justify-start flex-wrap gap-2 text-[11px] max-[640px]:text-[10px] mt-6">
+            <Icon name="clock" size={16} className="text-sage" />
             {article.time} baca<span>·</span>20 Mei 2026<span>·</span>Tim
             Editorial Joya
           </div>
         </div>
       </section>
-      <div className="container article-detail-cover">
-        <ArticleArt variant={article.art} />
+      <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4">
+        <ArticleArt
+          variant={article.art}
+          className="h-[380px] max-[640px]:h-[250px] rounded-3xl max-[640px]:rounded-2xl"
+        />
       </div>
-      <div className="container article-layout">
-        <article className="article-body">
-          <p className="article-lead">
+      <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4 grid grid-cols-[minmax(0,736px)_1fr] max-[900px]:grid-cols-1 max-[900px]:max-w-[800px] gap-16 pt-14 max-[640px]:pt-9">
+        <article ref={bodyRef}>
+          <p className="mb-6 text-[19px] max-[640px]:text-[17px] font-medium leading-[1.9]">
             {article.excerpt} Setiap keluarga memiliki perjalanan yang berbeda.
             Tidak ada satu cara yang harus sama untuk semua orang. Artikel ini
             mengajak Anda menemukan langkah kecil yang terasa tepat untuk
             keluarga.
           </p>
-          <h2 id="mengenal">{titles[0]}</h2>
-          <p>
+          <h2
+            id="mengenal"
+            className="text-[33px] max-[640px]:text-[28px] mt-12 mb-6 scroll-mt-[105px]"
+          >
+            {titles[0]}
+          </h2>
+          <p className="mb-6 text-[16px] max-[640px]:text-[15px] leading-[1.9]">
             Perubahan rutinitas bisa membawa banyak perasaan sekaligus: bahagia,
             lelah, penasaran, bahkan kewalahan. Semua itu bisa dibicarakan.
             Ambil waktu untuk mengenali kebutuhan Anda dan si kecil, tanpa
             membandingkannya dengan keluarga lain.
           </p>
-          <p>
+          <p className="mb-6 text-[16px] max-[640px]:text-[15px] leading-[1.9]">
             Rumah tidak perlu selalu rapi, dan setiap hari tidak perlu berjalan
             sempurna. Yang penting adalah tersedianya ruang untuk beristirahat,
             saling mendengarkan, dan meminta bantuan ketika dibutuhkan.
           </p>
-          <blockquote>
+          <blockquote className="font-display text-[29px] max-[640px]:text-[25px] italic border-l-[3px] border-sage pl-6 max-[640px]:pl-5 my-10">
             “Merawat keluarga dimulai dari memberi ruang untuk dirawat juga.”
           </blockquote>
-          <h2 id="langkah">{titles[1]}</h2>
-          <p>
+          <h2
+            id="langkah"
+            className="text-[33px] max-[640px]:text-[28px] mt-12 mb-6 scroll-mt-[105px]"
+          >
+            {titles[1]}
+          </h2>
+          <p className="mb-6 text-[16px] max-[640px]:text-[15px] leading-[1.9]">
             Rutinitas yang sederhana sering kali lebih mudah dijalani. Pilih
             satu hal kecil terlebih dahulu, lalu sesuaikan dengan kenyamanan
             keluarga Anda.
           </p>
-          <h3>Hal-hal yang bisa dicoba di rumah</h3>
-          <ul>
-            <li>Siapkan sudut rumah yang bersih, tenang, dan nyaman.</li>
-            <li>
+          <h3 className="text-[22px] max-[640px]:text-[21px] mt-8 mb-4">
+            Hal-hal yang bisa dicoba di rumah
+          </h3>
+          <ul className="list-disc pl-6 mb-8">
+            <li className="mb-[10px]">
+              Siapkan sudut rumah yang bersih, tenang, dan nyaman.
+            </li>
+            <li className="mb-[10px]">
               Bagikan tugas sehari-hari dengan pasangan atau anggota keluarga.
             </li>
-            <li>Luangkan jeda untuk makan, minum, dan beristirahat.</li>
-            <li>Catat pertanyaan untuk dibicarakan dengan tenaga kesehatan.</li>
+            <li className="mb-[10px]">
+              Luangkan jeda untuk makan, minum, dan beristirahat.
+            </li>
+            <li className="mb-[10px]">
+              Catat pertanyaan untuk dibicarakan dengan tenaga kesehatan.
+            </li>
           </ul>
-          <div className="tips-callout">
-            <Icon name="leaf" size={26} />
+          <div className="flex gap-5 max-[640px]:gap-3 p-7 max-[640px]:py-6 max-[640px]:px-5 bg-peach rounded-2xl mt-8">
+            <Icon name="leaf" size={26} className="text-sage" />
             <div>
-              <h3>Tips Joya</h3>
-              <p>
+              <h3 className="mt-0 mb-3 text-[20px]">Tips Joya</h3>
+              <p className="m-0 text-[14px] max-[640px]:text-[13px] leading-[1.9]">
                 Mulai dari yang memungkinkan hari ini. Bantuan kecil, seperti
                 menyiapkan makanan atau menemani si kecil sejenak, bisa terasa
                 sangat berarti.
               </p>
             </div>
           </div>
-          <h2 id="dukungan">{titles[2]}</h2>
-          <p>
+          <h2
+            id="dukungan"
+            className="text-[33px] max-[640px]:text-[28px] mt-12 mb-6 scroll-mt-[105px]"
+          >
+            {titles[2]}
+          </h2>
+          <p className="mb-6 text-[16px] max-[640px]:text-[15px] leading-[1.9]">
             Komunikasikan apa yang Anda butuhkan dengan orang-orang terdekat.
             Terkadang dukungan yang paling membantu bukan nasihat panjang,
             melainkan seseorang yang hadir dan mau mendengarkan.
           </p>
-          <p>
+          <p className="mb-6 text-[16px] max-[640px]:text-[15px] leading-[1.9]">
             Jika Anda membutuhkan pendampingan perawatan ibu atau bayi,
             bicarakan kebutuhan dan kondisi Anda terlebih dahulu. Pilih layanan
             yang sesuai, dan tetap ikuti arahan tenaga kesehatan yang merawat
             Anda.
           </p>
-          <p className="notice">
+          <p className="mb-6 bg-peach/40 rounded-xl p-4 text-[13px] leading-[1.9]">
             Artikel ini adalah konten edukasi umum untuk tubes, bukan nasihat
             medis. Untuk keluhan atau kondisi khusus, konsultasikan dengan
             dokter atau tenaga kesehatan Anda.
           </p>
-          <div className="article-share">
-            <strong>Bagikan ke sesama ibu</strong>
+          <div className="flex items-center gap-3 py-6 border-t border-border flex-wrap">
+            <strong className="text-[14px] mr-auto">
+              Bagikan ke sesama ibu
+            </strong>
             <a
-              className="icon-button"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-full bg-paper border border-border transition-[background-color,transform] duration-200 hover:bg-peach active:scale-[0.97]"
               href={whatsapp(
                 `Bacaan dari Joya: ${article.title} ${window.location.href}`,
               )}
@@ -727,7 +878,7 @@ export function ArticleDetail({ slug }: { slug: string }) {
               <Icon name="message" />
             </a>
             <button
-              className="icon-button"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-full bg-paper border border-border transition-[background-color,transform] duration-200 hover:bg-peach active:scale-[0.97]"
               aria-label="Salin tautan"
               onClick={async () => {
                 try {
@@ -742,65 +893,85 @@ export function ArticleDetail({ slug }: { slug: string }) {
             </button>
             {copied && <small role="status">Tautan disalin</small>}
           </div>
-          <div className="author-box card">
-            <span className="round-icon">
+          <div className="border border-border rounded-2xl bg-paper p-8 max-[640px]:py-6 max-[640px]:px-5 flex gap-5 max-[640px]:gap-[14px] my-6">
+            <span className="w-16 h-16 max-[640px]:w-11 max-[640px]:h-11 inline-flex items-center justify-center rounded-full bg-cream text-sage shrink-0">
               <Icon name="leaf" size={28} />
             </span>
             <div>
-              <h3>Tim Editorial Joya</h3>
-              <p>
+              <h3 className="text-[18px] max-[640px]:text-[17px] mt-0 mb-2">
+                Tim Editorial Joya
+              </h3>
+              <p className="text-[13px] max-[640px]:text-[12px] m-0">
                 Berbagi cerita dan bacaan hangat untuk menemani perjalanan
                 keluarga Anda.
               </p>
             </div>
           </div>
-          <div className="article-book">
-            <h3>Butuh teman merawat ibu dan si kecil?</h3>
-            <p>Joya siap menemani, langsung di rumah Anda.</p>
+          <div className="p-8 max-[640px]:p-6 bg-peach rounded-2xl">
+            <h3 className="mt-0">Butuh teman merawat ibu dan si kecil?</h3>
+            <p className="text-[14px] max-[640px]:text-[13px] mt-2 mb-5">
+              Joya siap menemani, langsung di rumah Anda.
+            </p>
             <Button href="/pesan">
               Pesan layanan <Icon name="arrow" size={18} />
             </Button>
           </div>
         </article>
-        <aside className="article-toc">
-          <span className="eyebrow">DALAM ARTIKEL INI</span>
+        <aside className="sticky top-[120px] self-start max-[900px]:hidden">
+          <span className="block text-[11px] font-extrabold tracking-[2px] mb-4">
+            DALAM ARTIKEL INI
+          </span>
           {["mengenal", "langkah", "dukungan"].map((id, i) => (
             <button
               key={id}
-              className={section === id ? "active" : ""}
+              className={`block text-[13px] text-left py-3 pr-0 pl-4 w-full border-l-2 ${
+                section === id
+                  ? "border-green bg-peach/40 font-bold"
+                  : "border-border"
+              }`}
               onClick={() => jump(id)}
             >
               {titles[i]}
             </button>
           ))}
-          <div className="toc-care">
-            <Icon name="heart" size={26} />
-            <h3>Kami siap menemani.</h3>
-            <p>Perawatan hangat, tanpa keluar rumah.</p>
-            <a className="text-link" href="/layanan">
-              Lihat layanan <Icon name="arrow" size={18} />
+          <div className="mt-8 p-6 bg-peach rounded-2xl">
+            <Icon name="heart" size={26} className="text-sage mb-5" />
+            <h3 className="text-[19px]">Kami siap menemani.</h3>
+            <p className="text-[13px] mt-3">
+              Perawatan hangat, tanpa keluar rumah.
+            </p>
+            <a
+              className="group inline-flex gap-[10px] items-center font-bold text-[12px] min-h-11 mt-4"
+              href="/layanan"
+            >
+              Lihat layanan{" "}
+              <Icon
+                name="arrow"
+                size={18}
+                className="transition-transform duration-[250ms] ease-soft group-hover:translate-x-[5px]"
+              />
             </a>
           </div>
         </aside>
       </div>
-      <section className="section">
-        <div className="container">
+      <section className="py-24 max-[640px]:py-16">
+        <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4">
           <SectionHeading
             title="Bacaan hangat lainnya"
             link="Semua artikel"
             href="/artikel"
           />
-          <div className="article-grid">
+          <div className="grid grid-cols-3 max-[640px]:grid-cols-1 gap-x-6 gap-y-8 max-[900px]:gap-x-4 max-[900px]:gap-y-6 max-[640px]:gap-6">
             {articles
               .filter((a) => a.slug !== slug)
               .slice(0, 3)
-              .map((a) => (
-                <ArticleCard key={a.slug} article={a} />
+              .map((a, i) => (
+                <ArticleCard key={a.slug} article={a} delay={i * 80} />
               ))}
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -813,24 +984,25 @@ export function FAQPage() {
       : `${f.question} ${f.answer}`.toLowerCase().includes(query.toLowerCase()),
   );
   return (
-    <>
+    <div className="bg-paper min-h-screen">
       <PageHeader
         label="FAQ"
         title="Ada yang ingin ditanyakan?"
         subtitle="Temukan jawaban untuk hal-hal yang mungkin sedang Anda pikirkan."
       />
-      <section className="section">
-        <div className="container narrow">
-          <label className="search-field faq-search">
-            <Icon name="search" size={20} />
+      <section className="py-24 max-[640px]:py-16">
+        <div className="mx-auto w-full max-w-[768px] px-8 max-[640px]:px-5 max-[370px]:px-4">
+          <label className="flex items-center gap-2 border border-sage bg-paper rounded-2xl pl-4 mb-8 focus-within:outline-2 focus-within:outline-green focus-within:outline-offset-2">
+            <Icon name="search" size={20} className="text-sage" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cari pertanyaan Anda..."
               aria-label="Cari pertanyaan"
+              className="mt-0 border-0 bg-transparent shadow-none pl-0 text-[14px] focus:shadow-none"
             />
           </label>
-          <div className="faq-tabs">
+          <div className="mb-8 [&>div]:w-full">
             <Segmented
               options={["Pemesanan", "Layanan", "Pembayaran", "Keamanan"]}
               value={category}
@@ -838,34 +1010,45 @@ export function FAQPage() {
                 setCategory(v);
                 setQuery("");
               }}
+              buttonClassName="max-[640px]:text-[10px] max-[640px]:px-[7px]"
             />
           </div>
           {filtered.length ? (
             <Accordion key={category + query} items={filtered} />
           ) : (
-            <div className="empty-state">
-              <Icon name="search" size={36} />
+            <div className="text-center py-16 px-5">
+              <Icon
+                name="search"
+                size={36}
+                className="text-sage mx-auto mb-5"
+              />
               <h3>Belum ada jawaban yang cocok</h3>
-              <p>Coba kata kunci lain atau tanyakan langsung kepada kami.</p>
+              <p className="mt-[14px] mb-6">
+                Coba kata kunci lain atau tanyakan langsung kepada kami.
+              </p>
             </div>
           )}
-          <div className="faq-help card">
-            <span className="round-icon">
+          <div className="border border-border rounded-2xl mt-16 max-[640px]:mt-12 text-center py-12 px-10 max-[640px]:py-8 max-[640px]:px-6 bg-peach">
+            <span className="w-16 h-16 inline-flex items-center justify-center rounded-full bg-paper text-sage shrink-0">
               <Icon name="message" size={30} />
             </span>
-            <h2>Tidak menemukan jawabannya?</h2>
-            <p>
+            <h2 className="text-[32px] max-[640px]:text-[27px] mt-6">
+              Tidak menemukan jawabannya?
+            </h2>
+            <p className="mt-4 mx-auto mb-6 max-w-[440px] text-[15px] max-[640px]:text-[13px]">
               Tak apa. Ceritakan pertanyaan Anda, tim Joya siap membantu dengan
               senang hati.
             </p>
             <Button href={whatsapp()}>
               Chat dengan Joya <Icon name="arrow" size={18} />
             </Button>
-            <small>Kontak contoh untuk prototipe</small>
+            <small className="block text-[11px] mt-4">
+              Kontak contoh untuk prototipe
+            </small>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -877,9 +1060,9 @@ export function DesignSystemPage() {
         title="Hangat, dalam setiap detail."
         subtitle="Panduan visual dan komponen Joya — dirancang untuk terasa dekat."
       />
-      <div className="container section design-system">
+      <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4 py-24 max-[640px]:py-16">
         <SectionHeading eyebrow="01 / WARNA" title="Palet yang menenangkan" />
-        <div className="swatch-grid">
+        <div className="grid grid-cols-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 gap-4">
           {[
             ["Deep green", "#1F3B2A"],
             ["Sage", "#98A184"],
@@ -887,55 +1070,74 @@ export function DesignSystemPage() {
             ["Warm white", "#FBFAF3"],
             ["Peach", "#F6DDCD"],
           ].map(([name, hex]) => (
-            <div className="card" key={hex}>
-              <div className="swatch" style={{ background: hex }} />
-              <h3>{name}</h3>
-              <code>{hex}</code>
+            <div
+              className="border border-border rounded-2xl bg-paper p-4"
+              key={hex}
+            >
+              <div
+                className="h-[110px] rounded-[10px] border border-border mb-4"
+                style={{ background: hex }}
+              />
+              <h3 className="text-[17px]">{name}</h3>
+              <code className="text-[11px]">{hex}</code>
             </div>
           ))}
         </div>
-        <SectionHeading
-          eyebrow="02 / TIPOGRAFI"
-          title="Kata-kata yang terasa hangat"
-        />
-        <div className="card type-sample">
-          <h1>Fraunces SemiBold</h1>
-          <h2>Perhatian kecil, sepenuh hati.</h2>
+        <div className="mt-16">
+          <SectionHeading
+            eyebrow="02 / TIPOGRAFI"
+            title="Kata-kata yang terasa hangat"
+          />
+        </div>
+        <div className="border border-border rounded-2xl bg-paper p-8 max-[640px]:p-6 [&>*+*]:mt-6">
+          <h1 className="max-[640px]:text-[32px]">Fraunces SemiBold</h1>
+          <h2 className="text-[36px] max-[640px]:text-[27px]">
+            Perhatian kecil, sepenuh hati.
+          </h2>
           <h3>Nunito Sans Bold · Judul pendukung</h3>
-          <p>
+          <p className="max-[640px]:text-[14px]">
             Nunito Sans Regular · Perawatan hangat untuk ibu dan si kecil,
             langsung di rumah Anda.
           </p>
-          <small>
+          <small className="block">
             8px spacing · 16px radius · 1120px container · 44px minimum touch
             target
           </small>
         </div>
-        <SectionHeading
-          eyebrow="03 / KOMPONEN"
-          title="Konsisten dan penuh perhatian"
-        />
-        <div className="card component-sample">
+        <div className="mt-16">
+          <SectionHeading
+            eyebrow="03 / KOMPONEN"
+            title="Konsisten dan penuh perhatian"
+          />
+        </div>
+        <div className="border border-border rounded-2xl bg-paper p-8 max-[640px]:p-6 flex items-center flex-wrap gap-4">
           <Button>
             Pesan Sekarang <Icon name="arrow" size={18} />
           </Button>
           <Button secondary>Lihat Layanan</Button>
           <Button peach>Pilih Paket</Button>
           <Button disabled>Tidak tersedia</Button>
-          <span className="chip">Perawatan Ibu</span>
-          <span className="round-icon">
+          <span className="inline-flex items-center rounded-[99px] bg-peach py-[5px] px-[13px] text-[12px] font-bold leading-[1.6]">
+            Perawatan Ibu
+          </span>
+          <span className="w-16 h-16 inline-flex items-center justify-center rounded-full bg-paper text-sage shrink-0">
             <Icon name="heart" />
           </span>
         </div>
-        <div className="card component-inputs">
+        <div className="border border-border rounded-2xl bg-paper p-8 max-[640px]:p-6 my-6 grid grid-cols-2 max-[640px]:grid-cols-1 gap-6">
           <label>
             Nama lengkap
             <input placeholder="Masukkan nama Anda" />
           </label>
-          <label className="field-error">
+          <label>
             Contoh status kesalahan
-            <input value="" readOnly placeholder="Nomor WhatsApp" />
-            <span className="error-message">
+            <input
+              value=""
+              readOnly
+              placeholder="Nomor WhatsApp"
+              className="bg-peach border-2 border-green animate-shake"
+            />
+            <span className="text-green text-[12px] flex gap-[6px] items-start mt-2 font-semibold">
               <Icon name="alert" size={15} />
               Mohon isi nomor WhatsApp Anda.
             </span>

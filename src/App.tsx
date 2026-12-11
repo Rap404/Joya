@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation, useParams } from "react-router-dom";
+import AOS from "aos";
 
 import Home from "./Home";
 import Booking from "./Booking";
@@ -32,45 +33,23 @@ function ScrollToTop() {
   return null;
 }
 
-function RevealObserver() {
-  const { pathname } = useLocation();
+function AosController() {
+  const location = useLocation();
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 },
-    );
+    AOS.init({
+      duration: 700,
+      easing: "ease-out-cubic",
+      once: true,
+      offset: 60,
+      disable: () =>
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
+  }, []);
 
-    const observe = () => {
-      document
-        .querySelectorAll(".reveal:not(.visible)")
-        .forEach((el) => observer.observe(el));
-    };
-
-    observe();
-
-    const main = document.querySelector("main");
-    const mutations = new MutationObserver(observe);
-
-    if (main) {
-      mutations.observe(main, {
-        childList: true,
-        subtree: true,
-      });
-    }
-
-    return () => {
-      observer.disconnect();
-      mutations.disconnect();
-    };
-  }, [pathname]);
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [location.pathname, location.search]);
 
   return null;
 }
@@ -84,7 +63,7 @@ function NotFound() {
         subtitle="Halaman yang Anda cari belum tersedia."
       />
 
-      <div className="container section">
+      <div className="mx-auto w-full max-w-[1184px] px-8 max-[640px]:px-5 max-[370px]:px-4 py-24 max-[640px]:py-16">
         <Button href="/">Kembali ke Beranda</Button>
       </div>
     </>
@@ -117,10 +96,10 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <RevealObserver />
+      <AosController />
 
       <a
-        className="skip-link"
+        className="fixed left-4 -top-[100px] focus:top-3 px-6 py-3 bg-paper z-100 rounded-2xl"
         href="#main-content"
         onClick={(e) => {
           e.preventDefault();
@@ -136,7 +115,9 @@ export default function App() {
         id="main-content"
         tabIndex={-1}
         key={location.pathname + location.search}
-        className="page-fade"
+        className="focus:outline-none"
+        data-aos="fade"
+        data-aos-duration="300"
       >
         <Routes>
           <Route path="/" element={<Home />} />
@@ -155,7 +136,7 @@ export default function App() {
           <Route path="/artikel" element={<ArticlesPage />} />
           <Route path="/artikel/:slug" element={<ArticleDetailWrapper />} />
           <Route path="/faq" element={<FAQPage />} />
-          <Route path="/sistem-desain" element={<DesignSystemPage />} />
+          {/* <Route path="/sistem-desain" element={<DesignSystemPage />} /> */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
